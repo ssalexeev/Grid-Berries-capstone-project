@@ -43,7 +43,7 @@ class OrderControllerTest {
     OrderService orderService;
 
     @Test
-    void getBuyerOrders_ReturnsOrders() throws Exception {
+    void getUserOrders_ReturnsOrders() throws Exception {
         User user = User.builder().id(5L).build();
         Order order = Order.builder().id(20L).build();
         when(authenticationService.getUserFromAuthenticationContext()).thenReturn(user);

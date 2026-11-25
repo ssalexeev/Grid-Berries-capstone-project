@@ -10,27 +10,27 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-@Data
 @Builder
-@NoArgsConstructor
-@AllArgsConstructor
-public class OrderResponse {
-    private Long id;
-    private OrderStatus status;
-    private BigDecimal totalAmount;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
-    private List<OrderItemResponse> items;
-
-    @Data
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class OrderItemResponse {
-        private Long productId;
-        private String productTitle;
-        private Integer quantity;
-        private BigDecimal unitPrice;
-        private BigDecimal subtotal;
+public record OrderResponse(
+        Long id,
+        OrderStatus status,
+        BigDecimal totalAmount,
+        String currency, // See point #3
+        LocalDateTime createdAt,
+        LocalDateTime updatedAt,
+        List<OrderItemResponse> items
+) {
+    // Defensive copy to prevent external list mutation
+    public OrderResponse {
+        items = items == null ? List.of() : List.copyOf(items);
     }
+
+    @Builder
+    public record OrderItemResponse(
+            Long productId,
+            String productTitle,
+            int quantity,
+            BigDecimal unitPrice,
+            BigDecimal subtotal
+    ) {}
 }

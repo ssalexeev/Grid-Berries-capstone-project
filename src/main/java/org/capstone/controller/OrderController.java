@@ -20,14 +20,13 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/orders")
-@PreAuthorize("hasAnyRole('USER', 'SELLER')")
 public class OrderController {
     private final AuthenticationService authenticationService;
     private final OrderService orderService;
     private final OrderMapper orderMapper;
 
     @GetMapping
-    public ResponseEntity<List<OrderResponse>> getBuyerOrders() {
+    public ResponseEntity<List<OrderResponse>> getUserOrders() {
         User user = authenticationService.getUserFromAuthenticationContext();
         List<OrderResponse> ordersHistory = orderService.getOrdersHistory(user.getId()).stream()
                 .map(orderMapper::toResponse)
@@ -36,17 +35,17 @@ public class OrderController {
     }
 
     @PostMapping
-    public ResponseEntity<OrderResponse> placeOrder(@Valid @RequestBody PlaceOrderRequest request) {
+    public ResponseEntity<OrderResponse> placeOrder() {
         User user = authenticationService.getUserFromAuthenticationContext();
-        Order requestedOrder = orderMapper.toEntity(request);
-        Order order = orderService.placeOrder(user, requestedOrder);
-        System.out.println("order id is: " + order);
-        return ResponseEntity.status(HttpStatus.CREATED).body(orderMapper.toResponse(order));
+        Order order = orderService.placeOrder(user);
+
+        return ResponseEntity.status(HttpStatus.CREATED).
+                body(orderMapper.toResponse(order));
     }
 
     @GetMapping("/orders/{orderId}")
     public ResponseEntity<OrderResponse> getOrder(@PathVariable Long orderId) {
-        Order order = orderService.getOrder(orderId);
+        Order order = orderService.getOrderWithItems(orderId);
 
         return ResponseEntity.ok(orderMapper.toResponse(order));
     }
@@ -60,7 +59,7 @@ public class OrderController {
         return ResponseEntity.ok(responses);
     }
 
-    @PatchMapping("/orders/{orderId}")
+    @PatchMapping("/status/{orderId}")
     @PreAuthorize("hasRole('SELLER')")
     public ResponseEntity<OrderResponse> patchOrderStatus(
             @PathVariable Long orderId,
@@ -72,6 +71,7 @@ public class OrderController {
         return ResponseEntity.ok(orderMapper.toResponse(order));
     }
 
+    //todo
    /* @PatchMapping("/orders/{orderId}")
     public ResponseEntity<OrderResponse> cancelOrder(@PathVariable Long orderId) {
         User user = authenticationService.getUserFromAuthenticationContext();

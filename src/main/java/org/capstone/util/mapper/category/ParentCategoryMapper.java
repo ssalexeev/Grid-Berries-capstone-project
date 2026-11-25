@@ -14,6 +14,9 @@ public class ParentCategoryMapper {
 
     @Named("mapCategoryId")
     public Category mapParentCategoryById(Long parentCategoryId){
+        if (parentCategoryId == null) {
+            return null;
+        }
         return categoryService.getCategory(parentCategoryId);
     }
 

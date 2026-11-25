@@ -41,12 +41,7 @@ public interface ProductMapper {
     @Mapping(target = "categories", ignore = true)
     void updateEntity(@MappingTarget Product existing, Product patchData);
 
-    @Mapping(target = "seller.id", source = "sellerProfile.id")
-    @Mapping(target = "seller.storeName", source = "sellerProfile.storeName")
     ProductResponse toResponse(Product product);
-
-
-    ProductResponse.Category mapCategory(Category category);
 
 
     default Set<Category> mapCategoryIds(List<Long> categoryIds) {

@@ -13,6 +13,7 @@ import org.capstone.service.CartService;
 import org.capstone.service.ProductService;
 import org.capstone.util.mapper.cart.CartMapper;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -31,8 +32,6 @@ public class CartController {
     private final AuthenticationService authenticationService;
     private final CartService cartService;
     private final CartMapper cartMapper;
-    private final ProductService productService;
-
 
     @GetMapping
     public ResponseEntity<CartResponse> getCart() {
@@ -45,10 +44,9 @@ public class CartController {
     @PostMapping("/items")
     public ResponseEntity<CartResponse> addItem(@Valid @RequestBody AddCartItemRequest request) {
         Long userId = authenticationService.getUserFromAuthenticationContext().getId();
-        Product product = productService.getProductById(request.getProductId());
-        Cart cart = cartService.addItem(userId, product, request.getQuantity());
+        cartService.addItem(userId, request.getProductId(), request.getQuantity());
 
-        return ResponseEntity.ok(cartMapper.toResponse(cart));
+        return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/items/{itemId}")
@@ -56,10 +54,11 @@ public class CartController {
     public ResponseEntity<CartResponse> patchItemQuantity(@PathVariable Long itemId,
                                                           @Min(1) @RequestParam("quantity") Integer quantity) {
         Long userId = authenticationService.getUserFromAuthenticationContext().getId();
-        Cart cart = cartService.getCart(userId);
-        Cart patchedCart = cartService.updateQuantity(cart, itemId, quantity);
 
-        return ResponseEntity.ok(cartMapper.toResponse(patchedCart));
+        // todo ask about checking "is user owner of item or no?". check it in this method or create another service for operations with user-cart
+        cartService.updateQuantity(itemId, quantity);
+
+        return ResponseEntity.ok(cartMapper.toResponse(cartService.getCart(userId)));
     }
 
     @DeleteMapping("/items/{itemId}")

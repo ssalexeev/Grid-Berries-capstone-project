@@ -8,6 +8,8 @@ import org.capstone.dto.response.OrderResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import java.math.BigDecimal;
+
 @Mapper(componentModel = "spring")
 public interface OrderMapper {
 
@@ -35,5 +37,13 @@ public interface OrderMapper {
 
     @Mapping(target = "productId", source = "product.id")
     @Mapping(target = "productTitle", source = "product.title")
+    @Mapping(target = "subtotal", expression = "java(calculateSubtotal(item))")
     OrderResponse.OrderItemResponse toResponse(OrderItem item);
+
+    default BigDecimal calculateSubtotal(OrderItem item) {
+        if (item == null || item.getUnitPrice() == null || item.getQuantity() == null) {
+            return BigDecimal.ZERO;
+        }
+        return item.getUnitPrice().multiply(BigDecimal.valueOf(item.getQuantity()));
+    }
 }

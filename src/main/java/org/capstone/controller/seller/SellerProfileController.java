@@ -11,6 +11,7 @@ import org.capstone.security.AuthenticationService;
 import org.capstone.service.SellerProfileService;
 import org.capstone.util.mapper.SellerProfileMapper;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;

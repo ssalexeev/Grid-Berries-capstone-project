@@ -615,7 +615,7 @@ paths:
   /orders:
     get:
       tags: [Orders]
-      operationId: getBuyerOrders
+      operationId: getUserOrders
       summary: List the current user's orders
       security:
         - bearerAuth: []

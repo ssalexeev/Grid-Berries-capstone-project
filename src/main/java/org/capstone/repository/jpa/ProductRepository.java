@@ -1,9 +1,7 @@
 package org.capstone.repository.jpa;
 
 import org.capstone.domain.Product;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Slice;
-import org.springframework.data.jpa.domain.Specification;
+import org.capstone.dto.response.ProductResponse;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -13,11 +11,11 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificationExecutor<Product> {
+
     List<Product> findAllBySellerProfileId(Long sellerProfileId);
-
-
 
     @Modifying
     @Transactional
@@ -40,4 +38,8 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
     int restoreStockQuantity(
             @Param("productId") Long productId,
             @Param("quantity") int quantity);
+
+
+    @Query(" select distinct p from Product p left  join fetch p.sellerProfile where p.id = :id")
+   Optional<Product> findByIdWithSeller(@Param("id") Long id);
 }

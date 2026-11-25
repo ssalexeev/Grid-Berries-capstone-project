@@ -32,7 +32,7 @@ class SellerProductControllerTest {
     void getSellerProducts_ReturnsProducts() throws Exception {
         when(authenticationService.getSellerIdFromAuthenticationContext()).thenReturn(7L);
         Product product = Product.builder().id(12L).title("Strawberries").build();
-        when(productService.getProductsBySeller(7L)).thenReturn(List.of(product));
+        when(productService.getProductsResponseBySeller(7L)).thenReturn(List.of(product));
         when(productMapper.toResponse(product))
                 .thenReturn(ProductResponse.builder().id(12L).title("Strawberries").build());
 

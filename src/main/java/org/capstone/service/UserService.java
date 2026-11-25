@@ -1,5 +1,6 @@
 package org.capstone.service;
 
+import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.capstone.domain.User;
@@ -43,12 +44,12 @@ public class UserService {
 
     public User getUserById(Long id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("User not found with ID: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("User not found with ID: " + id));
     }
 
     public User getUserByEmail(String email) {
         return userRepository.findByEmail(email)
-                .orElseThrow(() -> new IllegalArgumentException("User not found with email: " + email));
+                .orElseThrow(() -> new EntityNotFoundException("User not found with email: " + email));
     }
 
     public List<User> getUsersByRole(Role role) {
@@ -60,7 +61,7 @@ public class UserService {
 
     public User updateUser(User user) {
         if (user == null || user.getId() == null) {
-            throw new IllegalArgumentException("User or User ID cannot be null for update.");
+            throw new EntityNotFoundException("User or User ID cannot be null for update.");
         }
         getUserById(user.getId());
 
@@ -74,7 +75,7 @@ public class UserService {
 
         if (user.getEmail() != null && !user.getEmail().equalsIgnoreCase(existing.getEmail())) {
             if (userRepository.existsByEmail(user.getEmail())) {
-                throw new IllegalArgumentException("Email is already in use: " + user.getEmail());
+                throw new EntityExistsException("Email is already in use: " + user.getEmail());
             }
             existing.setEmail(user.getEmail().trim());
         }

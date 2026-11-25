@@ -25,32 +25,6 @@ public class ProductResponse {
     private Integer stockQuantity;
     private String imageUrl;
     private ProductStatus  status;
-
-    private Seller seller;
-    private List<Category> categories;
-
     private LocalDateTime createdAt;
 
-
-    @Getter
-    @Setter
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class Seller{
-        private Long id;
-        private String storeName;
-
-    }
-
-    @Getter
-    @Setter
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class Category{
-        private Long id;
-        private String name;
-
-    }
 }

@@ -1,6 +1,7 @@
 package org.capstone.service;
 
 import jakarta.persistence.EntityExistsException;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.capstone.domain.Category;
 import org.capstone.repository.jpa.CategoryRepository;
@@ -19,6 +20,10 @@ public class CategoryService {
 
     @Transactional
     public Category createCategory(Category category) {
+        if (categoryRepository.existsByName(category.getName())) {
+            throw new EntityExistsException("Category with name " + category.getName() + " already exists");
+        }
+
         validateParent(category.getParentCategoryId(), null);
 
         category.setId(null);
@@ -27,6 +32,9 @@ public class CategoryService {
 
     @Transactional
     public Category patchCategory(Long categoryId, Category category) {
+        if (categoryRepository.existsByName(category.getName())) {
+            throw new EntityExistsException("Category with name " + category.getName() + " already exists");
+        }
         Category existing = getCategory(categoryId);
 
 
@@ -47,10 +55,10 @@ public class CategoryService {
 
     public Category getCategory(Long categoryId) {
         if (categoryId == null) {
-            throw new IllegalArgumentException("Category ID cannot be null.");
+            throw new EntityNotFoundException("Category ID cannot be null.");
         }
         return categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new IllegalArgumentException("Category not found with ID: " + categoryId));
+                .orElseThrow(() -> new EntityNotFoundException("Category not found with ID: " + categoryId));
     }
 
     public List<Category> getRootCategories() {

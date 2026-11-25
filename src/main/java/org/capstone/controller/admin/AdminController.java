@@ -27,7 +27,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/admin")
-@PreAuthorize("hasRole('ADMIN')")
 public class AdminController {
     private final UserService userService;
     private final UserMapper userMapper;
@@ -52,9 +51,7 @@ public class AdminController {
     }
 
     @PatchMapping("/product/{productId}")
-    public ResponseEntity<ProductResponse> moderateProduct(@PathVariable Long productId, @Valid @RequestBody ProductUpdateRequest request) {
-        //boolean isAdmin = authenticationService.getUserFromAuthenticationContext().getRole().equals(Role.ADMIN);
-        Product patchData = productMapper.toEntity(request);
+    public ResponseEntity<ProductResponse> moderateProduct(@PathVariable Long productId, @Valid @RequestBody ProductUpdateRequest request) {Product patchData = productMapper.toEntity(request);
         Product patchProduct = productService.patchProduct(productId, patchData);
 
         return ResponseEntity.ok(productMapper.toResponse(patchProduct));

@@ -1,5 +1,6 @@
 package org.capstone.controller.exception.handler;
 
+import jakarta.persistence.PersistenceException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
@@ -75,6 +76,25 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         problemDetail.setInstance(URI.create(request.getRequestURI()));
         problemDetail.setProperty("errors", errors);
 
+
+        return problemDetail;
+    }
+
+    @ExceptionHandler(PersistenceException.class)
+    public ProblemDetail handlePersistentViolationException(
+            PersistenceException ex,
+            @NonNull HttpServletRequest request) {
+
+        log.warn("Persistent violation: {}", ex.getMessage());
+
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                "Persistent failed for Database Entity"
+        );
+
+        problemDetail.setTitle("Persistent Violation");
+        problemDetail.setInstance(URI.create(request.getRequestURI()));
+        problemDetail.setProperty("message", ex.getMessage());
 
         return problemDetail;
     }

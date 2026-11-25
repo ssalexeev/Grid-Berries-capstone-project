@@ -4,6 +4,7 @@ package org.capstone.controller.product;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.capstone.domain.Product;
+import org.capstone.dto.ProductWithSellerViewResponse;
 import org.capstone.dto.request.product.ProductCreateRequest;
 import org.capstone.dto.request.product.ProductModerateStatusRequest;
 import org.capstone.dto.response.ProductResponse;
@@ -37,73 +38,20 @@ import java.net.URI;
 @RequestMapping("/api/v1/products")
 public class ProductsController {
     private final ProductService productService;
-    private final AuthenticationService authenticationService;
     private final ProductMapper productMapper;
 
-
     @GetMapping
-    public ResponseEntity<SliceResponse<ProductResponse>> getProducts(
+    public ResponseEntity<SliceResponse<ProductWithSellerViewResponse>> getProducts(
             @ModelAttribute ProductSearchCriteria criteria,
             @PageableDefault(size = 15, sort = "createdAt", direction = Sort.Direction.ASC) Pageable pageable) {
-        Slice<ProductResponse> slice = productService.getProductsSlice(criteria, pageable)
-                .map(productMapper::toResponse);
+        Slice<ProductWithSellerViewResponse> slice = productService.getProductsSlice(criteria, pageable);
 
         return ResponseEntity.ok(new SliceResponse<>(slice));
     }
 
-    @PostMapping
-    public ResponseEntity<?> createProduct(@Valid @RequestBody ProductCreateRequest request) {
-        Long sellerId = authenticationService.getSellerIdFromAuthenticationContext();
-        Product productEntity = productMapper.toEntity(request);
-
-        Product createProduct = productService.createProduct(sellerId, productEntity);
-
-        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(createProduct.getId())
-                .toUri();
-
-        return ResponseEntity.created(location)
-                .body(productMapper.toResponse(createProduct));
-    }
-
     @GetMapping("/{productId}")
     public ResponseEntity<ProductResponse> getProduct(@PathVariable Long productId) {
-        Product product = productService.getProductById(productId);
-
-        return ResponseEntity.ok(productMapper.toResponse(product));
-    }
-
-    @PutMapping("/{productId}")
-    public ResponseEntity<ProductResponse> updateProduct(@PathVariable Long productId, @Valid @RequestBody ProductCreateRequest request) {
-        Product product = productMapper.toEntity(request);
-
-        Product updateProduct = productService.updateProduct(authenticationService.getSellerIdFromAuthenticationContext(), productId, product);
-
-        return ResponseEntity.ok(productMapper.toResponse(updateProduct));
-    }
-
-    @PatchMapping("/{productId}")
-    public ResponseEntity<ProductResponse> patchProduct(@PathVariable Long productId, @Valid @RequestBody ProductCreateRequest request) {
-        Product patchData = productMapper.toEntity(request);
-        Product patchProduct = productService.patchProduct(productId, patchData);
-
-        return ResponseEntity.ok(productMapper.toResponse(patchProduct));
-    }
-
-    @DeleteMapping("/{productId}")
-    public ResponseEntity<String> deleteProduct(@PathVariable Long productId) {
-        Long sellerId = authenticationService.getSellerIdFromAuthenticationContext();
-        productService.deleteProduct(sellerId, productId);
-
-        return ResponseEntity
-                .status(HttpStatus.NO_CONTENT)
-                .body("Product Deleted");
-    }
-
-    @PatchMapping("/{productId}/moderation")
-    public ResponseEntity<ProductResponse> patchProductStatus(@PathVariable Long productId, @RequestBody ProductModerateStatusRequest request) {
-        Product product = productService.moderateProductStatus(productId, request.getStatus());
+        Product product = productService.getProductByIdWithSeller(productId);
 
         return ResponseEntity.ok(productMapper.toResponse(product));
     }

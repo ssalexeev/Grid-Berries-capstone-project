@@ -1,6 +1,7 @@
 package org.capstone.repository.jpa;
 
 import org.capstone.domain.Category;
+import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -12,6 +13,8 @@ import java.util.Set;
 @Repository
 
 public interface CategoryRepository extends JpaRepository<Category, Long> {
+
+    boolean existsByName(String name);
 
     @Query("""
             select c 

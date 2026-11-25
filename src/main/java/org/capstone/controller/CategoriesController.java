@@ -8,6 +8,7 @@ import org.capstone.dto.response.CategoryResponse;
 import org.capstone.service.CategoryService;
 import org.capstone.util.mapper.category.CategoryMapper;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -23,6 +24,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/categories")
+@PreAuthorize("permitAll()")
 public class CategoriesController {
     private final CategoryService categoryService;
     private final CategoryMapper categoryMapper;
@@ -46,6 +48,15 @@ public class CategoriesController {
         return ResponseEntity.ok(childrenCategoriesResponse);
     }
 
+    @GetMapping("/{categoryId}")
+    public ResponseEntity<CategoryResponse> getCategory(@PathVariable Long categoryId) {
+        Category category = categoryService.getCategory(categoryId);
+
+        return ResponseEntity.ok(categoryMapper.toResponse(category));
+    }
+
+
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<CategoryResponse> createCategory(@Valid @RequestBody CategoryRequest request) {
         Category category = categoryMapper.toEntity(request);
@@ -54,13 +65,7 @@ public class CategoriesController {
         return ResponseEntity.ok(categoryMapper.toResponse(persistedCategory));
     }
 
-    @GetMapping("/{categoryId}")
-    public ResponseEntity<CategoryResponse> getCategory(@PathVariable Long categoryId) {
-        Category category = categoryService.getCategory(categoryId);
-
-        return ResponseEntity.ok(categoryMapper.toResponse(category));
-    }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/{categoryId}")
     public ResponseEntity<CategoryResponse> patchCategory(
             @PathVariable Long categoryId,
@@ -72,6 +77,7 @@ public class CategoriesController {
         return ResponseEntity.ok(categoryMapper.toResponse(patchedCategory));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{categoryId}")
     public ResponseEntity<Void> deleteCategory(@PathVariable Long categoryId) {
         categoryService.deleteCategory(categoryId);

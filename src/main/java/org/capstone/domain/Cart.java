@@ -10,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
@@ -22,6 +23,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @Getter
@@ -41,7 +43,6 @@ public class Cart {
     @Column(name = "total_amount", nullable = false, precision = 10, scale = 2)
     private BigDecimal totalAmount = BigDecimal.ZERO;
 
-    @Builder.Default
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt = LocalDateTime.now();
 
@@ -49,12 +50,16 @@ public class Cart {
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
 
-    @Builder.Default
     @OneToMany(mappedBy = "cart",
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
     private List<CartItem> cartItems = new ArrayList<>();
+
+    @PrePersist
+    public void onPersist() {
+        this.updatedAt = LocalDateTime.now();
+    }
 
     @PreUpdate
     public void onUpdate() {
@@ -67,9 +72,17 @@ public class Cart {
                     .map(item -> item.getProduct().getPrice()
                             .multiply(BigDecimal.valueOf(item.getQuantity())))
                     .reduce(BigDecimal.ZERO, BigDecimal::add);
+        }else {
+            this.totalAmount = BigDecimal.ZERO;
         }
 
         this.updatedAt = LocalDateTime.now();
+    }
+
+    public List<CartItem> getSortedCartItems() {
+        return this.getCartItems().stream()
+                .sorted(Comparator.comparing(item-> item.getProduct().getId()))
+                .toList();
     }
 
     public void addItem(CartItem item) {

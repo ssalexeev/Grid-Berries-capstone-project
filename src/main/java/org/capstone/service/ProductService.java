@@ -6,10 +6,13 @@ import org.capstone.domain.Category;
 import org.capstone.domain.Product;
 import org.capstone.domain.SellerProfile;
 import org.capstone.domain.enums.ProductStatus;
+import org.capstone.dto.ProductWithSellerViewResponse;
+import org.capstone.dto.response.ProductResponse;
 import org.capstone.service.search.ProductSearchCriteria;
 import org.capstone.repository.jpa.CategoryRepository;
 import org.capstone.repository.jpa.ProductRepository;
 import org.capstone.service.search.ProductSpecifications;
+import org.capstone.util.exception.EntityConstraintViolationException;
 import org.capstone.util.mapper.product.ProductMapper;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
@@ -31,11 +34,11 @@ public class ProductService {
     private final ProductMapper productMapper;
 
 
-    public Slice<Product> getProductsSlice(ProductSearchCriteria criteria, Pageable pageable) {
+    public Slice<ProductWithSellerViewResponse> getProductsSlice(ProductSearchCriteria criteria, Pageable pageable) {
         Specification<Product> specification = ProductSpecifications.withFilters(criteria);
 
         return productRepository.findBy(specification, q -> q
-                .as(Product.class)
+                .as(ProductWithSellerViewResponse.class)
                 .sortBy(pageable.getSort())
                 .slice(pageable)
         );
@@ -45,6 +48,12 @@ public class ProductService {
     public Product createProduct(Long sellerProfileId, Product product) {
         SellerProfile seller = sellerProfileService.getProfileById(sellerProfileId);
         product.setSellerProfile(seller);
+
+        product.getCategories().forEach(category -> {
+            if (!categoryRepository.existsById(category.getId())) {
+                throw new EntityNotFoundException("Category not found by id: " + category.getId());
+            }
+        });
 
         return productRepository.save(product);
     }
@@ -108,22 +117,28 @@ public class ProductService {
 
     public Product getProductById(Long productId) {
         if (productId == null) {
-            throw new IllegalArgumentException("Product ID cannot be null.");
+            throw new EntityConstraintViolationException("Product ID cannot be null.");
         }
 
         return productRepository.findById(productId)
-                .orElseThrow(() -> new IllegalArgumentException("Product not found with ID: " + productId));
+                .orElseThrow(() -> new EntityNotFoundException("Product not found with ID: " + productId));
+    }
+    public Product getProductByIdWithSeller(Long productId) {
+        if (productId == null) {
+            throw new EntityConstraintViolationException("Product ID cannot be null.");
+        }
+
+        return productRepository.findByIdWithSeller(productId)
+                .orElseThrow(() -> new EntityNotFoundException("Product not found with ID: " + productId));
     }
 
-    public Product viewProduct(Long productId, Long userId) {
-        Product product = getProductById(productId);
-        requireActive(product);
-        return product;
-    }
 
+    public List<ProductResponse> getProductsResponseBySeller(Long sellerProfileId) {
+        List<Product> products = productRepository.findAllBySellerProfileId(sellerProfileId);
 
-    public List<Product> getProductsBySeller(Long sellerProfileId) {
-        return productRepository.findAllBySellerProfileId(sellerProfileId);
+        return products.stream()
+                .map(productMapper::toResponse)
+                .toList();
     }
 
 
