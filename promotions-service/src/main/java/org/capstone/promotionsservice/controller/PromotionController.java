@@ -27,7 +27,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PromotionController {
     private final PromotionService promotionService;
-    private final PromotionRedemptionService promotionRedemptionService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -54,23 +53,5 @@ public class PromotionController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         promotionService.delete(id);
-    }
-
-    @PostMapping("/reserve")
-    @ResponseStatus(HttpStatus.CREATED)
-    public PromotionRedemptionResponse reserve(@Valid @RequestBody ReservePromotionRequest request) {
-        return promotionRedemptionService.reserve(request);
-    }
-
-    @PostMapping("/confirm/{orderId}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void confirm(@PathVariable Long orderId) {
-        promotionRedemptionService.confirmOrder(orderId);
-    }
-
-    @PostMapping("/release/{orderId}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void release(@PathVariable Long orderId) {
-        promotionRedemptionService.releaseOrder(orderId);
     }
 }
