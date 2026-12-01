@@ -4,16 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="pack all to shop-service">
-      <change beforePath="$PROJECT_DIR$/shop-service/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/.idea/checkstyle-idea.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/.idea/codeInsightSettings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/.idea/dataSources.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/.idea/encodings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/.idea/sqldialects.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/.idea/vcs.xml" beforeDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="init prom service">
+      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/promotions-service/.env.example" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/changes/v1__create-promotion-table.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/changes/v2__promotion-redemptions.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/db.changelog-master.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/resources/application.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -58,7 +58,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="web-spring-crud-impl" />
+        <entry key="$PROJECT_DIR$" value="spring-microservices" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -95,140 +95,141 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
-    &quot;Application.ConnectionPoolBenchmarking.executor&quot;: &quot;Run&quot;,
-    &quot;Database Script.test_data.sql.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.catalog-service/Dockerfile (1).executor&quot;: &quot;Run&quot;,
-    &quot;Docker.catalog-service/Dockerfile.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.docker-compose.yaml.catalog_db: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.docker-compose.yaml.db: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.docker-compose.yaml.grid_berries_db: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.docker-compose.yaml: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.services/catalog-service/Dockerfile build.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Load Gradle Dependencies.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdminControllerTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdminControllerTest.getUser_MapsAndReturnsUser.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdminControllerTest.patch_ReturnsModeratedProduct.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdminControllerTest.patch_ReturnsModeratedUser.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AlongWithJpaTest$ParentSaveWithChildrenTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AlongWithJpaTest$ParentSaveWithChildrenTest.saveCartWithCartItemUsing_JpaRepository.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AlongWithJpaTest$ParentSaveWithoutChildernTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AlongWithJpaTest$ParentSaveWithoutChildernTest.saveCartWithoutCartItemUsing_EntityManager_Merge.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AlongWithJpaTest$ParentSaveWithoutChildernTest.saveCartWithoutCartItemUsing_EntityManager_Persist.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AlongWithJpaTest$ParentWithIdTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AlongWithJpaTest$ParentWithSomeIDTest.saveCartWithSomeIdAndInsertAnotherCartWithSameIdUsing_EntityManager_Persist.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AlongWithJpaTest$ParentWithSomeIDTest.saveCartWithSomeIdAndInsertAnotherCartWithSameIdUsing_JpaRepository.executor&quot;: &quot;Debug&quot;,
-    &quot;JUnit.AlongWithJpaTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AlongWithJpaTest.saveCartWithoutID.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AlongWithJpaTest.saveCartWithoutIdUsing_JpaRepository.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AuthenticationControllerTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AuthenticationControllerWebIntegrationTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CategoriesControllerTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CategoriesControllerTest.getCategory_ReturnsMappedCategory.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CategoriesControllerTest.getChildren_ReturnsMappedCategories.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CategoriesControllerTest.getRootCategories_ReturnsMappedCategories.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CategoryServiceTest.updateCategoryRejectsHierarchyCycles.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.FirstSequenceTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GlobalExceptionHandlerTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.IT in grid-berries.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.JdbcUtilTest$ExecuteTests.execute_InsertUser.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.JdbcUtilTest$FindManyTests.findMany_Filtered.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.JdbcUtilTest$FindOneTests.findOne_MultipleResults_ThrowsException.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.JdbcUtilTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.OrderControllerTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.OrderControllerTest.getBuyerOrders_ReturnsOrders.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.OrderControllerTest.placeOrder_ReturnsCreatedOrder.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.OrderServiceIntegrationTest.executor&quot;: &quot;Debug&quot;,
-    &quot;JUnit.ProductServiceTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProductServiceTest.updateProductRejectsListingsOwnedByAnotherSeller.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProductsControllerTest.createProduct_ReturnsCreatedLocation.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProductsControllerTest.deleteProduct_ReturnsNoContent.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProductsControllerTest.executor&quot;: &quot;Debug&quot;,
-    &quot;JUnit.ProductsControllerTest.patchProduct_ReturnsPatchedProduct.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProductsControllerTest.updateProduct_ReturnsUpdatedProduct.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SecondSequenceTest and 1 more.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SellerProfileRepositoryTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SellerProfileRepositoryTest.findAllReturnsCopyOfMapValues.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SellerProfileRepositoryTest.findByIdReturnsOptionalIsEmpty_WhenIdIsNull.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SellerProfileRepositoryTest.findByIdReturnsOptionalOfUser.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SellerProfileRepositoryTest.save_CheckINewIdIsSet.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SellerProfileRepositoryTest.save_ThrowExceptionIFSellerIsNull.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SellerProfileServiceTest$CreateProfileTests.createProfile_WhenProfileAlreadyExistsForUser_ThrowsIllegalStateException.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SellerProfileServiceTest$CreateProfileTests.createProfile_WhenValidInputs_SavesAndReturnsProfile.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SellerProfileServiceTest$ReadProfileTests.getProfileByUserId_WhenFound_ReturnsProfile.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SellerProfileServiceTest$ReadProfileTests.getProfileByUserId_WhenNotFound_ThrowsIllegalArgumentException.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SellerProfileServiceTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TransactionIsolationTest.readCommittedAllowsConcurrentOverselling.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TransactionIsolationTest.serializablePreventsConcurrentOverselling.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TransactionsWorkTest$ConsistencyTests.autoCommitLeavesPartialOrderWhenStockIsInsufficient.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TransactionsWorkTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserControllerTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserRepositoryTest$FindByEmailTests.findByEmail_WhenUserExists_ReturnsUserIgnoringCaseAndSpaces.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserRepositoryTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceIntegrationTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceIntegrationTest.shouldAuthenticateUserWithCorrectCredentials.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceIntegrationTest.shouldDeactivateUser.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceIntegrationTest.shouldDeleteUser.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceIntegrationTest.shouldGetUserById.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceIntegrationTest.shouldRegisterBuyer.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceIntegrationTest.shouldUpdateExistUserEmail.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceTest$RegisterUserTests.registerUser_WhenEmailIsNullOrEmptyOrBlank_ThrowsIllegalArgumentException.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceTest$RegisterUserTests.registerUser_WhenPasswordHashIsNullOrEmptyOrBlank_ThrowsIllegalArgumentException.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceTest$RegisterUserTests.registerUser_WhenRoleIsNull_DefaultsToBuyerRole.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceTestIntegrationTest$RegisterUserTests.shouldRegisterUserWithDefaultRole.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserServiceTestIntegrationTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.capstone in grid-berries.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.controller in grid-berries.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.java in grid-berries.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.org.capstone.repository in grid-berries.executor&quot;: &quot;Coverage&quot;,
-    &quot;JUnit.org.capstone.service in grid-berries.executor&quot;: &quot;Debug&quot;,
-    &quot;JUnit.service in grid-berries.executor&quot;: &quot;Run&quot;,
-    &quot;Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Notification.DisplayName-DoNotAsk-DatabaseConfigFileWatcher.found&quot;: &quot;New/updated database configurations found&quot;,
-    &quot;Notification.DoNotAsk-DatabaseConfigFileWatcher.found&quot;: &quot;true&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;Spring Boot.CatalogServiceApplication (1).executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.GridBerriesApplication.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;database.data.extractors.current.export.id&quot;: &quot;Comma-separated (CSV)_id&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/salexeev/IdeaProjects/grid-berries/catalog-service/src/main/java/org/capstone/catalog/util&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;studio.ml.bot.history.legacyLocationsMigrated&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "Application.ConnectionPoolBenchmarking.executor": "Run",
+    "Database Script.test_data.sql.executor": "Run",
+    "Docker.catalog-service/Dockerfile (1).executor": "Run",
+    "Docker.catalog-service/Dockerfile.executor": "Run",
+    "Docker.docker-compose.yaml.catalog_db: Compose Deployment.executor": "Run",
+    "Docker.docker-compose.yaml.db: Compose Deployment.executor": "Run",
+    "Docker.docker-compose.yaml.grid_berries_db: Compose Deployment.executor": "Run",
+    "Docker.docker-compose.yaml: Compose Deployment.executor": "Run",
+    "Docker.services/catalog-service/Dockerfile build.executor": "Run",
+    "Gradle.Load Gradle Dependencies.executor": "Run",
+    "JUnit.AdminControllerTest.executor": "Run",
+    "JUnit.AdminControllerTest.getUser_MapsAndReturnsUser.executor": "Run",
+    "JUnit.AdminControllerTest.patch_ReturnsModeratedProduct.executor": "Run",
+    "JUnit.AdminControllerTest.patch_ReturnsModeratedUser.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentSaveWithChildrenTest.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentSaveWithChildrenTest.saveCartWithCartItemUsing_JpaRepository.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentSaveWithoutChildernTest.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentSaveWithoutChildernTest.saveCartWithoutCartItemUsing_EntityManager_Merge.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentSaveWithoutChildernTest.saveCartWithoutCartItemUsing_EntityManager_Persist.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentWithIdTest.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentWithSomeIDTest.saveCartWithSomeIdAndInsertAnotherCartWithSameIdUsing_EntityManager_Persist.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentWithSomeIDTest.saveCartWithSomeIdAndInsertAnotherCartWithSameIdUsing_JpaRepository.executor": "Debug",
+    "JUnit.AlongWithJpaTest.executor": "Run",
+    "JUnit.AlongWithJpaTest.saveCartWithoutID.executor": "Run",
+    "JUnit.AlongWithJpaTest.saveCartWithoutIdUsing_JpaRepository.executor": "Run",
+    "JUnit.AuthenticationControllerTest.executor": "Run",
+    "JUnit.AuthenticationControllerWebIntegrationTest.executor": "Run",
+    "JUnit.CategoriesControllerTest.executor": "Run",
+    "JUnit.CategoriesControllerTest.getCategory_ReturnsMappedCategory.executor": "Run",
+    "JUnit.CategoriesControllerTest.getChildren_ReturnsMappedCategories.executor": "Run",
+    "JUnit.CategoriesControllerTest.getRootCategories_ReturnsMappedCategories.executor": "Run",
+    "JUnit.CategoryServiceTest.updateCategoryRejectsHierarchyCycles.executor": "Run",
+    "JUnit.FirstSequenceTest.executor": "Run",
+    "JUnit.GlobalExceptionHandlerTest.executor": "Run",
+    "JUnit.GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail.executor": "Run",
+    "JUnit.IT in grid-berries.executor": "Run",
+    "JUnit.JdbcUtilTest$ExecuteTests.execute_InsertUser.executor": "Run",
+    "JUnit.JdbcUtilTest$FindManyTests.findMany_Filtered.executor": "Run",
+    "JUnit.JdbcUtilTest$FindOneTests.findOne_MultipleResults_ThrowsException.executor": "Run",
+    "JUnit.JdbcUtilTest.executor": "Run",
+    "JUnit.OrderControllerTest.executor": "Run",
+    "JUnit.OrderControllerTest.getBuyerOrders_ReturnsOrders.executor": "Run",
+    "JUnit.OrderControllerTest.placeOrder_ReturnsCreatedOrder.executor": "Run",
+    "JUnit.OrderServiceIntegrationTest.executor": "Debug",
+    "JUnit.ProductServiceTest.executor": "Run",
+    "JUnit.ProductServiceTest.updateProductRejectsListingsOwnedByAnotherSeller.executor": "Run",
+    "JUnit.ProductsControllerTest.createProduct_ReturnsCreatedLocation.executor": "Run",
+    "JUnit.ProductsControllerTest.deleteProduct_ReturnsNoContent.executor": "Run",
+    "JUnit.ProductsControllerTest.executor": "Debug",
+    "JUnit.ProductsControllerTest.patchProduct_ReturnsPatchedProduct.executor": "Run",
+    "JUnit.ProductsControllerTest.updateProduct_ReturnsUpdatedProduct.executor": "Run",
+    "JUnit.SecondSequenceTest and 1 more.executor": "Run",
+    "JUnit.SellerProfileRepositoryTest.executor": "Run",
+    "JUnit.SellerProfileRepositoryTest.findAllReturnsCopyOfMapValues.executor": "Run",
+    "JUnit.SellerProfileRepositoryTest.findByIdReturnsOptionalIsEmpty_WhenIdIsNull.executor": "Run",
+    "JUnit.SellerProfileRepositoryTest.findByIdReturnsOptionalOfUser.executor": "Run",
+    "JUnit.SellerProfileRepositoryTest.save_CheckINewIdIsSet.executor": "Run",
+    "JUnit.SellerProfileRepositoryTest.save_ThrowExceptionIFSellerIsNull.executor": "Run",
+    "JUnit.SellerProfileServiceTest$CreateProfileTests.createProfile_WhenProfileAlreadyExistsForUser_ThrowsIllegalStateException.executor": "Run",
+    "JUnit.SellerProfileServiceTest$CreateProfileTests.createProfile_WhenValidInputs_SavesAndReturnsProfile.executor": "Run",
+    "JUnit.SellerProfileServiceTest$ReadProfileTests.getProfileByUserId_WhenFound_ReturnsProfile.executor": "Run",
+    "JUnit.SellerProfileServiceTest$ReadProfileTests.getProfileByUserId_WhenNotFound_ThrowsIllegalArgumentException.executor": "Run",
+    "JUnit.SellerProfileServiceTest.executor": "Run",
+    "JUnit.TransactionIsolationTest.readCommittedAllowsConcurrentOverselling.executor": "Run",
+    "JUnit.TransactionIsolationTest.serializablePreventsConcurrentOverselling.executor": "Run",
+    "JUnit.TransactionsWorkTest$ConsistencyTests.autoCommitLeavesPartialOrderWhenStockIsInsufficient.executor": "Run",
+    "JUnit.TransactionsWorkTest.executor": "Run",
+    "JUnit.UserControllerTest.executor": "Run",
+    "JUnit.UserRepositoryTest$FindByEmailTests.findByEmail_WhenUserExists_ReturnsUserIgnoringCaseAndSpaces.executor": "Run",
+    "JUnit.UserRepositoryTest.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.shouldAuthenticateUserWithCorrectCredentials.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.shouldDeactivateUser.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.shouldDeleteUser.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.shouldGetUserById.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.shouldRegisterBuyer.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.shouldUpdateExistUserEmail.executor": "Run",
+    "JUnit.UserServiceTest$RegisterUserTests.registerUser_WhenEmailIsNullOrEmptyOrBlank_ThrowsIllegalArgumentException.executor": "Run",
+    "JUnit.UserServiceTest$RegisterUserTests.registerUser_WhenPasswordHashIsNullOrEmptyOrBlank_ThrowsIllegalArgumentException.executor": "Run",
+    "JUnit.UserServiceTest$RegisterUserTests.registerUser_WhenRoleIsNull_DefaultsToBuyerRole.executor": "Run",
+    "JUnit.UserServiceTest.executor": "Run",
+    "JUnit.UserServiceTestIntegrationTest$RegisterUserTests.shouldRegisterUserWithDefaultRole.executor": "Run",
+    "JUnit.UserServiceTestIntegrationTest.executor": "Run",
+    "JUnit.capstone in grid-berries.executor": "Run",
+    "JUnit.controller in grid-berries.executor": "Coverage",
+    "JUnit.java in grid-berries.executor": "Run",
+    "JUnit.org.capstone.repository in grid-berries.executor": "Coverage",
+    "JUnit.org.capstone.service in grid-berries.executor": "Debug",
+    "JUnit.service in grid-berries.executor": "Run",
+    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Notification.DisplayName-DoNotAsk-DatabaseConfigFileWatcher.found": "New/updated database configurations found",
+    "Notification.DoNotAsk-DatabaseConfigFileWatcher.found": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Spring Boot.CatalogServiceApplication (1).executor": "Run",
+    "Spring Boot.GridBerriesApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
+    "git-widget-placeholder": "spring-micro-prom-service",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries/promotions-service/src/main/resources/db.changelog",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "run.configurations.included.in.services": "true",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "studio.ml.bot.history.legacyLocationsMigrated": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;postgresql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "postgresql"
     ],
-    &quot;RunConfigurationTargetLRU&quot;: [
-      &quot;023a764b-0fcd-4bb7-b85b-b5719a0ad38a&quot;
+    "RunConfigurationTargetLRU": [
+      "023a764b-0fcd-4bb7-b85b-b5719a0ad38a"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
       <recent name="org.capstone.dto.request" />
@@ -237,11 +238,11 @@
       <recent name="org.capstone.dto.out." />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/util/" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/util" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/service" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/resources" />
-      <recent name="$PROJECT_DIR$/services/catalog-service" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/shop-service" />
@@ -496,7 +497,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add: seller and admin controller" />
     <MESSAGE value="Add seller id to auth logic and additional help methods" />
     <MESSAGE value="Refactor product mapper and repo" />
     <MESSAGE value="Add sync method for categories in product service" />
@@ -521,7 +521,8 @@
     <MESSAGE value="Add migrations" />
     <MESSAGE value="refactor modules" />
     <MESSAGE value="pack all to shop-service" />
-    <option name="LAST_COMMIT_MESSAGE" value="pack all to shop-service" />
+    <MESSAGE value="init prom service" />
+    <option name="LAST_COMMIT_MESSAGE" value="init prom service" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -534,7 +535,7 @@
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/test/java/org/capstone/service/CategoryServiceTest.java</url>
           <line>26</line>
-          <properties class="org.capstone.service.CategoryServiceTest" method="patchCategoryRejectsHierarchyCycles">
+          <properties class="org.capstone.service.CategoryServiceTest">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
           </properties>
