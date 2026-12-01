@@ -4,16 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add db tables and config">
-      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/domain/Promotion.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/domain/PromotionRedemption.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/domain/enums/DiscountType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/domain/enums/PromotionScope.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/domain/enums/PromotionStatus.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/domain/enums/RedemptionStatus.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/changes/v1__create-promotion-table.sql" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/changes/v1__create-promotion-table.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/changes/v2__promotion-redemptions.sql" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/changes/v2__create-promotion-redemption-table.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/db.changelog-master.xml" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/db.changelog-master.xml" afterDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add layers">
+      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/util/mapper/PromotionMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/PromotionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/PromotionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/PromotionExceptionHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/repository/PromotionRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/repository/PromotionRepository.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -255,11 +251,11 @@
       <recent name="org.capstone.repository.jdbc" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="org.capstone.promotionsservice.controller" />
       <recent name="org.capstone.security" />
       <recent name="org.capstone.controller.admin.user" />
       <recent name="org.capstone.config.security" />
       <recent name="org.capstone.service" />
-      <recent name="org.capstone.config.database.production" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -497,8 +493,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Refactor product mapper and repo" />
-    <MESSAGE value="Add sync method for categories in product service" />
     <MESSAGE value="Add seller profile controller" />
     <MESSAGE value="Add exception handling and fix db structure" />
     <MESSAGE value="Add refresh token table and format other tables syntax" />
@@ -522,7 +516,9 @@
     <MESSAGE value="pack all to shop-service" />
     <MESSAGE value="init prom service" />
     <MESSAGE value="add db tables and config" />
-    <option name="LAST_COMMIT_MESSAGE" value="add db tables and config" />
+    <MESSAGE value="add domain entities" />
+    <MESSAGE value="add layers" />
+    <option name="LAST_COMMIT_MESSAGE" value="add layers" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

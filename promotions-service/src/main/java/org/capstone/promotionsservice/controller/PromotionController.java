@@ -1,6 +1,7 @@
 package org.capstone.promotionsservice.controller;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.capstone.promotionsservice.dto.PromotionRequest;
 import org.capstone.promotionsservice.dto.PromotionResponse;
 import org.capstone.promotionsservice.service.PromotionService;
@@ -20,14 +21,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/promotions")
+@RequiredArgsConstructor
 public class PromotionController {
-
     private final PromotionService promotionService;
-
-    public PromotionController(PromotionService promotionService) {
-        this.promotionService = promotionService;
-    }
-
+    
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public PromotionResponse create(@Valid @RequestBody PromotionRequest request) {
