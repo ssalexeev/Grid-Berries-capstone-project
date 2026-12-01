@@ -24,7 +24,9 @@ spring:
     open-in-view: false
 
 
-
+clients:
+  catalog:
+    url: ${CATALOG_SERVICE_URL:http://localhost:8082}
 
 jwt:
 

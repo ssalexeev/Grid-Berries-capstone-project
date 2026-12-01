@@ -19,7 +19,6 @@ import java.util.function.Function;
 @RequiredArgsConstructor
 public class CartItemRepository implements JdbcRepository<CartItem, Long> {
     private final JdbcUtil jdbcUtil;
-    private final ProductRepository productRepository;
 
     @Override
     public Optional<CartItem> findById(Long id) {
@@ -44,23 +43,27 @@ public class CartItemRepository implements JdbcRepository<CartItem, Long> {
         if (item.getCart() == null || item.getCart().getId() == null) {
             throw new IllegalArgumentException("Cart item must have a cart ID");
         }
-        if (item.getProduct() == null || item.getProduct().getId() == null) {
+        if (item.getProductId() == null) {
             throw new IllegalArgumentException("Cart item must have a persisted product");
         }
-        Long productId = item.getProduct() == null ? null : item.getProduct().getId();
+        Long productId = item.getProductId();
         Long cartId = item.getCart().getId();
         if (item.getId() == null) {
             long id = jdbcUtil.insertAndReturnId("""
-                    INSERT INTO cart_item (cart_id, product_id, quantity, created_at)
-                    VALUES (?, ?, ?, ?)
-                    """, cartId, productId, item.getQuantity(), item.getCreatedAt());
+                    INSERT INTO cart_item
+                        (cart_id, product_id, product_title, product_price, product_image_url, quantity, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """, cartId, productId, item.getProductTitle(), item.getProductPrice(),
+                    item.getProductImageUrl(), item.getQuantity(), item.getCreatedAt());
             item.setId(id);
         } else {
             int updated = jdbcUtil.executeAndReturnUpdateCount("""
                     UPDATE cart_item
-                    SET cart_id = ?, product_id = ?, quantity = ?
+                    SET cart_id = ?, product_id = ?, product_title = ?, product_price = ?,
+                        product_image_url = ?, quantity = ?
                     WHERE id = ?
-                    """, cartId, productId, item.getQuantity(), item.getId());
+                    """, cartId, productId, item.getProductTitle(), item.getProductPrice(),
+                    item.getProductImageUrl(), item.getQuantity(), item.getId());
             if (updated != 1) {
                 throw new IllegalStateException("Cart item not found while updating: " + item.getId());
             }
@@ -91,11 +94,12 @@ public class CartItemRepository implements JdbcRepository<CartItem, Long> {
                 return CartItem.builder()
                         .id(resultSet.getLong("id"))
                         .cart(Cart.builder().id(cartId).build())
+                        .productTitle(resultSet.getString("product_title"))
+                        .productPrice(resultSet.getBigDecimal("product_price"))
+                        .productImageUrl(resultSet.getString("product_image_url"))
                         .quantity((Integer) resultSet.getObject("quantity"))
                         .createdAt(addedAt == null ? null : addedAt.toLocalDateTime())
-                        .product(productRepository.findById(productId)
-                                .orElseThrow(() -> new IllegalStateException(
-                                        "Cart item references missing product: " + productId)))
+                        .productId(productId)
                         .build();
             } catch (SQLException e) {
                 throw new RuntimeException("Failed to map ResultSet to CartItem", e);

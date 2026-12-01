@@ -19,7 +19,6 @@ import java.util.function.Function;
 @RequiredArgsConstructor
 public class OrderItemRepository implements JdbcRepository<OrderItem, Long> {
     private final JdbcUtil jdbcUtil;
-    private final ProductRepository productRepository;
 
     @Override
     public Optional<OrderItem> findById(Long id) {
@@ -44,23 +43,27 @@ public class OrderItemRepository implements JdbcRepository<OrderItem, Long> {
         if (item.getOrder() == null || item.getOrder().getId() == null) {
             throw new IllegalArgumentException("Order item must have an order ID");
         }
-        if (item.getProduct() == null || item.getProduct().getId() == null) {
+        if (item.getProductId() == null) {
             throw new IllegalArgumentException("Order item must have a persisted product");
         }
         Long orderId = item.getOrder().getId();
-        Long productId = item.getProduct() == null ? null : item.getProduct().getId();
+        Long productId = item.getProductId();
         if (item.getId() == null) {
             long id = jdbcUtil.insertAndReturnId("""
-                    INSERT INTO order_item (order_id, product_id, quantity, unit_price, created_at)
-                    VALUES (?, ?, ?, ?, ?)
-                    """, orderId, productId, item.getQuantity(), item.getUnitPrice(), item.getCreatedAt());
+                    INSERT INTO order_item
+                        (order_id, product_id, product_title, seller_profile_id, quantity, unit_price, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """, orderId, productId, item.getProductTitle(), item.getSellerProfileId(),
+                    item.getQuantity(), item.getUnitPrice(), item.getCreatedAt());
             item.setId(id);
         } else {
             int updated = jdbcUtil.executeAndReturnUpdateCount("""
                     UPDATE order_item
-                    SET order_id = ?, product_id = ?, quantity = ?, unit_price = ?
+                    SET order_id = ?, product_id = ?, product_title = ?, seller_profile_id = ?,
+                        quantity = ?, unit_price = ?
                     WHERE id = ?
-                    """, orderId, productId, item.getQuantity(), item.getUnitPrice(), item.getId());
+                    """, orderId, productId, item.getProductTitle(), item.getSellerProfileId(),
+                    item.getQuantity(), item.getUnitPrice(), item.getId());
             if (updated != 1) {
                 throw new IllegalStateException("Order item not found while updating: " + item.getId());
             }
@@ -91,11 +94,11 @@ public class OrderItemRepository implements JdbcRepository<OrderItem, Long> {
                 return OrderItem.builder()
                         .id(resultSet.getLong("id"))
                         .order(orderId == null ? null : Order.builder().id(orderId).build())
+                        .productTitle(resultSet.getString("product_title"))
+                        .sellerProfileId(nullableLong(resultSet, "seller_profile_id"))
                         .quantity((Integer) resultSet.getObject("quantity"))
                         .unitPrice(resultSet.getBigDecimal("unit_price"))
-                        .product(productRepository.findById(productId)
-                                .orElseThrow(() -> new IllegalStateException(
-                                        "Order item references missing product: " + productId)))
+                        .productId(productId)
                         .createdAt(createdAt == null ? null : createdAt.toLocalDateTime())
                         .build();
             } catch (SQLException e) {

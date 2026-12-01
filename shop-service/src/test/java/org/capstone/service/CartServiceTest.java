@@ -1,12 +1,13 @@
 package org.capstone.service;
 
+import client.CatalogClient;
+import client.CatalogProductResponse;
 import org.capstone.domain.Cart;
 import org.capstone.domain.CartItem;
-import org.capstone.domain.Product;
 import org.capstone.domain.User;
-import org.capstone.domain.enums.ProductStatus;
 import org.capstone.repository.jpa.CartItemRepository;
 import org.capstone.repository.jpa.CartRepository;
+import org.capstone.util.exception.EntityConstraintViolationException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -20,7 +21,6 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -32,52 +32,56 @@ class CartServiceTest {
     @Mock
     private UserService userService;
     @Mock
-    private ProductService productService;
+    private CatalogClient catalogClient;
 
     @InjectMocks
     private CartService cartService;
 
     @Test
-    void addItemIncrementsExistingLineAndRecalculatesTotal() {
-        User user = User.builder().id(1L).build();
-        Product product = Product.builder()
-                .id(4L)
-                .price(new BigDecimal("3.50"))
-                .stockQuantity(10)
-                .status(ProductStatus.ACTIVE)
+    void addItemIncrementsExistingLineUsingCatalogPriceSnapshot() {
+        CartItem existingItem = CartItem.builder()
+                .id(8L)
+                .productId(4L)
+                .productTitle("Strawberries")
+                .productPrice(new BigDecimal("3.50"))
+                .quantity(2)
                 .build();
-        CartItem existingItem = CartItem.builder().id(8L).product(product).quantity(2).build();
         Cart cart = Cart.builder()
                 .id(2L)
-                .user(user)
+                .user(User.builder().id(1L).build())
                 .cartItems(new ArrayList<>(List.of(existingItem)))
                 .build();
-        when(userService.getUserById(1L)).thenReturn(user);
+        when(catalogClient.getProduct(4L)).thenReturn(product(10));
         when(cartRepository.findByUserId(1L)).thenReturn(Optional.of(cart));
-        when(cartRepository.save(any(Cart.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        Cart updated = cartService.addItem(1L, product, 3);
+        Cart updated = cartService.addItem(1L, 4L, 3);
 
         assertEquals(5, updated.getCartItems().get(0).getQuantity());
         assertEquals(new BigDecimal("17.50"), updated.getTotalAmount());
     }
 
     @Test
-    void addItemRejectsQuantityThatExceedsRemainingStock() {
-        Product product = Product.builder()
-                .id(4L)
-                .price(new BigDecimal("3.50"))
-                .stockQuantity(4)
-                .status(ProductStatus.ACTIVE)
+    void addItemRejectsQuantityThatExceedsCatalogStock() {
+        CartItem existingItem = CartItem.builder()
+                .id(8L)
+                .productId(4L)
+                .productTitle("Strawberries")
+                .productPrice(new BigDecimal("3.50"))
+                .quantity(2)
                 .build();
-        CartItem existingItem = CartItem.builder().id(8L).product(product).quantity(2).build();
         Cart cart = Cart.builder()
                 .id(2L)
                 .cartItems(new ArrayList<>(List.of(existingItem)))
                 .build();
-        when(userService.getUserById(1L)).thenReturn(User.builder().id(1L).build());
+        when(catalogClient.getProduct(4L)).thenReturn(product(4));
         when(cartRepository.findByUserId(1L)).thenReturn(Optional.of(cart));
 
-        assertThrows(IllegalStateException.class, () -> cartService.addItem(1L, product, 3));
+        assertThrows(EntityConstraintViolationException.class, () -> cartService.addItem(1L, 4L, 3));
+    }
+
+    private CatalogProductResponse product(int stock) {
+        return new CatalogProductResponse(
+                4L, "Strawberries", null, new BigDecimal("3.50"), stock, null,
+                "ACTIVE", 7L, List.of(2L));
     }
 }

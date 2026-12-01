@@ -2,7 +2,6 @@ package org.capstone.util.mapper.order;
 
 import org.capstone.domain.Order;
 import org.capstone.domain.OrderItem;
-import org.capstone.domain.Product;
 import org.capstone.dto.request.PlaceOrderRequest;
 import org.capstone.dto.response.OrderResponse;
 import org.mapstruct.Mapper;
@@ -25,18 +24,16 @@ public interface OrderMapper {
     @Mapping(target = "unitPrice", ignore = true)
     @Mapping(target = "order", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
-    @Mapping(target = "product", source = "productId")
+    @Mapping(target = "productId", source = "productId")
+    @Mapping(target = "productTitle", ignore = true)
+    @Mapping(target = "sellerProfileId", ignore = true)
     OrderItem toEntity(PlaceOrderRequest.OrderItemRequest itemRequest);
-
-    default Product toProduct(Long productId) {
-        return productId == null ? null : Product.builder().id(productId).build();
-    }
 
     @Mapping(target = "items", source = "items")
     OrderResponse toResponse(Order order);
 
-    @Mapping(target = "productId", source = "product.id")
-    @Mapping(target = "productTitle", source = "product.title")
+    @Mapping(target = "productId", source = "productId")
+    @Mapping(target = "productTitle", source = "productTitle")
     @Mapping(target = "subtotal", expression = "java(calculateSubtotal(item))")
     OrderResponse.OrderItemResponse toResponse(OrderItem item);
 

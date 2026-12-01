@@ -69,7 +69,7 @@ public class Cart {
     public void calculateTotalAmount() {
         if (!this.cartItems.isEmpty()) {
             this.totalAmount = this.cartItems.stream()
-                    .map(item -> item.getProduct().getPrice()
+                    .map(item -> item.getProductPrice()
                             .multiply(BigDecimal.valueOf(item.getQuantity())))
                     .reduce(BigDecimal.ZERO, BigDecimal::add);
         }else {
@@ -81,7 +81,7 @@ public class Cart {
 
     public List<CartItem> getSortedCartItems() {
         return this.getCartItems().stream()
-                .sorted(Comparator.comparing(item-> item.getProduct().getId()))
+                .sorted(Comparator.comparing(CartItem::getProductId))
                 .toList();
     }
 

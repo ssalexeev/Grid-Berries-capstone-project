@@ -7,14 +7,13 @@ import org.capstone.domain.Cart;
 import org.capstone.domain.CartItem;
 import org.capstone.domain.Order;
 import org.capstone.domain.OrderItem;
-import org.capstone.domain.Product;
 import org.capstone.domain.User;
 import org.capstone.domain.enums.OrderStatus;
-import org.capstone.repository.jpa.OrderRepository;
-import org.capstone.repository.jpa.ProductRepository;
-import org.capstone.repository.jpa.SellerProfileRepository;
-import org.capstone.repository.jpa.UserRepository;
 import org.capstone.util.exception.EntityConstraintViolationException;
+import client.CatalogClient;
+import client.CatalogProductResponse;
+import org.capstone.repository.jpa.OrderRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,8 +24,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class OrderService {
     private final OrderRepository orderRepository;
-    private final ProductRepository productRepository;
     private final CartService cartService;
+    private final CatalogClient catalogClient;
 
 
     @Transactional
@@ -42,36 +41,50 @@ public class OrderService {
                 .build();
 
         List<OrderItem> orderItems = new ArrayList<>();
+        List<ReservedStock> reservations = new ArrayList<>();
+        try {
+            for (CartItem requestedItem : cart.getSortedCartItems()) {
+                Long productId = requestedItem.getProductId();
+                Integer quantity = requestedItem.getQuantity();
+                CatalogProductResponse product = catalogClient.getProduct(productId);
 
-        for (CartItem requestedItem : cart.getSortedCartItems()) {
-            Product product = requestedItem.getProduct();
-            Integer quantity = requestedItem.getQuantity();
+                if (quantity == null || quantity <= 0) {
+                    throw new EntityConstraintViolationException("Invalid quantity for product: " + productId);
+                }
+                if (!"ACTIVE".equals(product.status())) {
+                    throw new EntityConstraintViolationException("Product is no longer available: " + productId);
+                }
+                ResponseEntity<Void> reservation = catalogClient.reserveStock(productId, quantity);
+                if (!reservation.getStatusCode().is2xxSuccessful()) {
+                    throw new EntityConstraintViolationException("Insufficient stock for product: " + productId);
+                }
+                reservations.add(new ReservedStock(productId, quantity));
 
-            if (quantity == null || quantity <= 0) {
-                throw new EntityConstraintViolationException("Invalid quantity for product: " + product.getId());
-            }
-            if (!product.isAvailable()) {
-                throw new EntityConstraintViolationException("Product is no longer available: " + product.getId());
-            }
-            if (productRepository.reserveStockIfAvailable(product.getId(), quantity) != 1) {
-                throw new EntityConstraintViolationException("Insufficient stock for product: " + product.getId());
+                orderItems.add(OrderItem.builder()
+                        .order(order)
+                        .productId(productId)
+                        .productTitle(product.title())
+                        .sellerProfileId(product.sellerProfileId())
+                        .quantity(quantity)
+                        .unitPrice(product.price())
+                        .build());
             }
 
-            orderItems.add(OrderItem.builder()
-                    .order(order)
-                    .product(product)
-                    .quantity(quantity)
-                    .unitPrice(product.getPrice())
-                    .build());
+            order.setItems(orderItems);
+            order.calculateTotal();
+            Order savedOrder = orderRepository.save(order);
+            cart.clearItems();
+            return savedOrder;
+        } catch (RuntimeException exception) {
+            for (ReservedStock reservation : reservations) {
+                try {
+                    catalogClient.restoreStock(reservation.productId(), reservation.quantity());
+                } catch (RuntimeException restorationFailure) {
+                    exception.addSuppressed(restorationFailure);
+                }
+            }
+            throw exception;
         }
-
-        order.setItems(orderItems);
-        order.calculateTotal();
-        Order savedOrder = orderRepository.save(order);
-
-        cart.clearItems();
-
-        return savedOrder;
     }
 
     @Transactional(readOnly = true)
@@ -141,19 +154,19 @@ public class OrderService {
 
     private void restoreReservedStock(Order order) {
         for (OrderItem item : order.getSortedItems()) {
-            if (item.getProduct() == null || item.getProduct().getId() == null || item.getQuantity() == null) {
+            if (item.getProductId() == null || item.getQuantity() == null) {
                 throw new EntityConstraintViolationException("Order contains an invalid item and stock cannot be restored.");
             }
-            productRepository.restoreStockQuantity(item.getProduct().getId(), item.getQuantity());
+            catalogClient.restoreStock(item.getProductId(), item.getQuantity());
         }
     }
 
     private boolean containsSellerProduct(Order order, Long sellerProfileId) {
         return order.getItems().stream()
-                .map(OrderItem::getProduct)
-                .anyMatch(product -> product != null
-                        && product.getSellerProfile() != null
-                        && sellerProfileId.equals(product.getSellerProfile().getId()));
+                .anyMatch(item -> sellerProfileId.equals(item.getSellerProfileId()));
+    }
+
+    private record ReservedStock(Long productId, Integer quantity) {
     }
 
     private Order getOrderById(Long orderId) {

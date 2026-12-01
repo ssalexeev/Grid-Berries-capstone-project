@@ -94,7 +94,7 @@ public class Order {
 
     public List<OrderItem> getSortedItems() {
         return this.items.stream()
-                .sorted(Comparator.comparing(item-> item.getProduct().getId()))
+                .sorted(Comparator.comparing(OrderItem::getProductId))
                 .toList();
     }
 }

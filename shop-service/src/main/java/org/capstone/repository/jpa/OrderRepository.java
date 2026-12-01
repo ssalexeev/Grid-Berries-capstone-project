@@ -16,17 +16,16 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     @Query("select o from Order o where o.id = :orderId")
     Optional<Order> findByIdForUpdate(@Param("orderId") Long orderId);
 
-    @EntityGraph(attributePaths = {"items", "items.product"})
+    @EntityGraph(attributePaths = {"items"})
     List<Order> findAllByUserId(Long userId);
 
-    @EntityGraph(attributePaths = {"items", "items.product"})
+    @EntityGraph(attributePaths = {"items"})
     Optional<Order> findWithItemsById(Long id);
 
     @Query("""
     SELECT DISTINCT o FROM Order o
     JOIN FETCH o.items i
-    JOIN FETCH i.product p
-    WHERE p.sellerProfile.id = :sellerProfileId
+    WHERE i.sellerProfileId = :sellerProfileId
     ORDER BY o.createdAt DESC
 """)
     List<Order> findIncomingOrdersBySellerId(@Param("sellerProfileId") Long sellerProfileId);

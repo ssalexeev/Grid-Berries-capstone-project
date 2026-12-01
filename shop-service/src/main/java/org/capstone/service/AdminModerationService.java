@@ -1,12 +1,13 @@
 package org.capstone.service;
 
 import lombok.RequiredArgsConstructor;
-import org.capstone.domain.Product;
 import org.capstone.domain.User;
-import org.capstone.domain.enums.ProductStatus;
 import org.capstone.domain.enums.Role;
 import org.capstone.repository.jpa.SellerProfileRepository;
 import org.capstone.repository.jpa.UserRepository;
+import client.CatalogClient;
+import client.CatalogProductModerationRequest;
+import client.CatalogProductResponse;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class AdminModerationService {
     private final UserRepository userRepository;
     private final SellerProfileRepository sellerProfileRepository;
-    private final ProductService productService;
+    private final CatalogClient catalogClient;
 
     @Transactional
     public User suspendSeller(Long userId) {
@@ -23,7 +24,7 @@ public class AdminModerationService {
         user.setIsActive(false);
         User suspendedUser = userRepository.save(user);
         sellerProfileRepository.findByUserId(userId)
-                .ifPresent(profile -> productService.suspendProductsForSeller(profile.getId()));
+                .ifPresent(profile -> catalogClient.suspendSellerProducts(profile.getId()));
         return suspendedUser;
     }
 
@@ -34,12 +35,12 @@ public class AdminModerationService {
         return userRepository.save(user);
     }
 
-    public Product approveProduct(Long productId) {
-        return productService.moderateProductStatus(productId, ProductStatus.ACTIVE);
+    public CatalogProductResponse approveProduct(Long productId) {
+        return catalogClient.moderateProduct(productId, new CatalogProductModerationRequest("ACTIVE"));
     }
 
-    public Product suspendProduct(Long productId) {
-        return productService.moderateProductStatus(productId, ProductStatus.SUSPENDED);
+    public CatalogProductResponse suspendProduct(Long productId) {
+        return catalogClient.moderateProduct(productId, new CatalogProductModerationRequest("SUSPENDED"));
     }
 
     private User getSeller(Long userId) {

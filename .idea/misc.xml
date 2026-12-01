@@ -6,7 +6,7 @@
       <list>
         <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/shop-service/pom.xml" />
-        <option value="$PROJECT_DIR$/promotions-service/pom.xml" />
+        <option value="$PROJECT_DIR$/catalog-service/pom.xml" />
       </list>
     </option>
   </component>

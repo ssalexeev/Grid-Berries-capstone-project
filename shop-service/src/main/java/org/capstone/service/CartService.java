@@ -6,11 +6,11 @@ import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.capstone.domain.Cart;
 import org.capstone.domain.CartItem;
-import org.capstone.domain.Product;
 import org.capstone.domain.User;
 import org.capstone.repository.jpa.CartItemRepository;
 import org.capstone.repository.jpa.CartRepository;
-import org.capstone.repository.jpa.ProductRepository;
+import client.CatalogClient;
+import client.CatalogProductResponse;
 import org.capstone.util.exception.EntityConstraintViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,8 +25,7 @@ public class CartService {
     private final CartRepository cartRepository;
     private final CartItemRepository cartItemRepository;
     private final UserService userService;
-    private final ProductService productService;
-    private final ProductRepository productRepository;
+    private final CatalogClient catalogClient;
 
 
     // todo  create a cart context and validate it through validators?
@@ -37,15 +36,14 @@ public class CartService {
 
     @Transactional
     public Cart addItem(@NotNull Long userId, @NotNull Long productId,@NotNull @Positive Integer requiredQuantity) {
-        Product product = productRepository.findById(productId)
-                .orElseThrow(() -> new EntityNotFoundException("Product not found: " + productId));
-        if (!product.isAvailable()) {
+        CatalogProductResponse product = catalogClient.getProduct(productId);
+        if (!"ACTIVE".equals(product.status())) {
             throw new EntityConstraintViolationException("Product is not available");
         }
 
         Cart cart = getOrCreateCart(userId);
         CartItem existingItem = cart.getCartItems().stream()
-                .filter(item -> item.getProduct() != null && product.getId().equals(item.getProduct().getId()))
+                .filter(item -> productId.equals(item.getProductId()))
                 .findFirst()
                 .orElse(null);
 
@@ -54,18 +52,22 @@ public class CartService {
                 : 0;
         int resultingQuantity = currentQuantity + requiredQuantity;
 
-        if (!product.hasRequiredStockQuantity(resultingQuantity)) {
+        if (product.stockQuantity() == null || product.stockQuantity() < resultingQuantity) {
             throw new EntityConstraintViolationException("Insufficient stock for product: " + productId);
         }
 
         if (existingItem == null) {
             cart.addItem(CartItem.builder()
                     .cart(cart)
-                    .product(product)
+                    .productId(product.id())
+                    .productTitle(product.title())
+                    .productPrice(product.price())
+                    .productImageUrl(product.imageUrl())
                     .quantity(requiredQuantity)
                     .build());
         } else {
             existingItem.setQuantity(resultingQuantity);
+            updateProductSnapshot(existingItem, product);
         }
 
         cart.calculateTotalAmount();
@@ -75,16 +77,17 @@ public class CartService {
     @Transactional
     public CartItem updateQuantity(@NotNull Long cartItemId, @Positive int quantity) {
         CartItem item = getCartItem(cartItemId);
-        Product product = productService.getProductById(item.getProduct().getId());
+        CatalogProductResponse product = catalogClient.getProduct(item.getProductId());
 
-        if (!product.isAvailable()) {
+        if (!"ACTIVE".equals(product.status())) {
             throw new EntityConstraintViolationException("Product is not available");
         }
-        if (!product.hasRequiredStockQuantity(quantity)) {
+        if (product.stockQuantity() == null || product.stockQuantity() < quantity) {
             throw new EntityConstraintViolationException("Product has not required stock quantity");
         }
 
         item.setQuantity(quantity);
+        updateProductSnapshot(item, product);
         item.getCart().calculateTotalAmount();
 
         return cartItemRepository.save(item);
@@ -105,13 +108,14 @@ public class CartService {
 
     @Transactional
     public Cart clearUserCart(Long userId) {
-        Cart cart = getCartByUserId(userId);
+        Cart cart = cartRepository.findByUserId(userId)
+                .orElseThrow(() -> new EntityNotFoundException("Cart not found for user ID: " + userId));
         cart.clearItems();
         return cartRepository.save(cart);
     }
 
     private Cart getOrCreateCart(Long userId) {
-        return cartRepository.findByUserId(userId)
+        Cart cart = cartRepository.findByUserId(userId)
                 .orElseGet(() -> {
                     User user = userService.getUserById(userId);
                     return cartRepository.save(Cart.builder()
@@ -119,11 +123,30 @@ public class CartService {
                             .totalAmount(BigDecimal.ZERO)
                             .build());
                 });
+        hydrateProductSnapshots(cart);
+        cart.calculateTotalAmount();
+        return cart;
+    }
+
+    private void hydrateProductSnapshots(Cart cart) {
+        for (CartItem item : cart.getCartItems()) {
+            if (item.getProductTitle() == null || item.getProductPrice() == null) {
+                updateProductSnapshot(item, catalogClient.getProduct(item.getProductId()));
+            }
+        }
+    }
+
+    private void updateProductSnapshot(CartItem item, CatalogProductResponse product) {
+        item.setProductTitle(product.title());
+        item.setProductPrice(product.price());
+        item.setProductImageUrl(product.imageUrl());
     }
 
     private Cart getCartByUserId(Long userId) {
-        return cartRepository.findByUserId(userId)
+        Cart cart = cartRepository.findByUserId(userId)
                 .orElseThrow(() -> new EntityNotFoundException("Cart not found for user ID: " + userId));
+        hydrateProductSnapshots(cart);
+        return cart;
     }
 
     private Cart getCartById(Long id) {

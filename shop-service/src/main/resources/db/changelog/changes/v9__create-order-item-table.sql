@@ -11,9 +11,7 @@ CREATE TABLE IF NOT EXISTS order_item
     unit_price decimal(10, 2) NOT NULL CHECK (unit_price >= 0),
     created_at timestamp      NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_order_item_on_order
-        FOREIGN KEY (order_id) REFERENCES "order" (id) ON DELETE CASCADE,
-    CONSTRAINT fk_order_item_on_product
-        FOREIGN KEY (product_id) REFERENCES product (id) ON DELETE CASCADE
+        FOREIGN KEY (order_id) REFERENCES "order" (id) ON DELETE CASCADE
 );
 
 CREATE INDEX IF NOT EXISTS idx_order_item_order_id ON order_item (order_id);

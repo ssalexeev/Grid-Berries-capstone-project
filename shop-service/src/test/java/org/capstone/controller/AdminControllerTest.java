@@ -2,14 +2,12 @@ package org.capstone.controller;
 
 import org.capstone.controller.admin.AdminController;
 import org.capstone.controller.exception.handler.GlobalExceptionHandler;
-import org.capstone.domain.Category;
-import org.capstone.domain.Product;
 import org.capstone.domain.User;
 import org.capstone.domain.enums.Role;
-import org.capstone.security.AuthenticationService;
-import org.capstone.service.ProductService;
+import client.CatalogClient;
+import client.CatalogProductPatchRequest;
+import client.CatalogProductResponse;
 import org.capstone.service.UserService;
-import org.capstone.util.mapper.product.ProductMapperImpl;
 import org.capstone.util.mapper.user.PasswordMapper;
 import org.capstone.util.mapper.user.UserMapperImpl;
 import org.junit.jupiter.api.Test;
@@ -24,7 +22,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Set;
+import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.argThat;
@@ -41,7 +39,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 @AutoConfigureMockMvc(addFilters = false)
 @Import({
         UserMapperImpl.class,
-        ProductMapperImpl.class,
         PasswordMapper.class,
         BCryptPasswordEncoder.class,
         GlobalExceptionHandler.class
@@ -54,10 +51,7 @@ public class AdminControllerTest {
     UserService userService;
 
     @MockitoBean
-    ProductService productService;
-
-    @MockitoBean
-    AuthenticationService authenticationService;
+    CatalogClient catalogClient;
 
 
     @Test
@@ -124,16 +118,10 @@ public class AdminControllerTest {
     void patch_ReturnsModeratedProduct() throws Exception {
         Long productId = 2L;
 
-        Product patchedProduct = Product.builder()
-                .id(productId)
-                .title("test title")
-                .description("changed description")
-                .price(BigDecimal.ONE)
-                .stockQuantity(5)
-                .categories(Set.of(Category.builder().id(1L).build()))
-                .build();
-
-        when(productService.patchProduct(eq(productId), any(Product.class)))
+        CatalogProductResponse patchedProduct = new CatalogProductResponse(
+                productId, "test title", "changed description", BigDecimal.ONE, 5,
+                null, "ACTIVE", 1L, List.of(1L));
+        when(catalogClient.patchProduct(eq(productId), any(CatalogProductPatchRequest.class)))
                 .thenReturn(patchedProduct);
 
         mockMvc.perform(patch("/api/v1/admin/product/{productId}", productId)
@@ -151,7 +139,7 @@ public class AdminControllerTest {
                 .andExpect(jsonPath("$.price").value(1))
                 .andExpect(jsonPath("$.stockQuantity").value(5));
 
-        verify(productService).patchProduct(eq(productId), any(Product.class));
+        verify(catalogClient).patchProduct(eq(productId), any(CatalogProductPatchRequest.class));
     }
 
 

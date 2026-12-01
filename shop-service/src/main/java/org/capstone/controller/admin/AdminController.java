@@ -3,16 +3,14 @@ package org.capstone.controller.admin;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.capstone.domain.Product;
+import client.CatalogClient;
+import client.CatalogProductPatchRequest;
+import client.CatalogProductResponse;
 import org.capstone.domain.User;
 import org.capstone.dto.request.UserModerationRequest;
-import org.capstone.dto.request.product.ProductUpdateRequest;
-import org.capstone.dto.response.ProductResponse;
 import org.capstone.dto.response.user.UserModerationResponse;
 import org.capstone.security.AuthenticationService;
-import org.capstone.service.ProductService;
 import org.capstone.service.UserService;
-import org.capstone.util.mapper.product.ProductMapper;
 import org.capstone.util.mapper.user.UserMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -30,9 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminController {
     private final UserService userService;
     private final UserMapper userMapper;
-    private final ProductService productService;
-
-    private final ProductMapper productMapper;
+    private final CatalogClient catalogClient;
 
     @GetMapping
     public ResponseEntity<UserModerationResponse> getUserByEmailForModeration(@RequestParam String userEmail) {
@@ -51,9 +47,9 @@ public class AdminController {
     }
 
     @PatchMapping("/product/{productId}")
-    public ResponseEntity<ProductResponse> moderateProduct(@PathVariable Long productId, @Valid @RequestBody ProductUpdateRequest request) {Product patchData = productMapper.toEntity(request);
-        Product patchProduct = productService.patchProduct(productId, patchData);
-
-        return ResponseEntity.ok(productMapper.toResponse(patchProduct));
+    public ResponseEntity<CatalogProductResponse> moderateProduct(
+            @PathVariable Long productId,
+            @Valid @RequestBody CatalogProductPatchRequest request) {
+        return ResponseEntity.ok(catalogClient.patchProduct(productId, request));
     }
 }
