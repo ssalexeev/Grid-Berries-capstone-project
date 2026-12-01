@@ -23,9 +23,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "promotion_redemptions", uniqueConstraints = {
-        @UniqueConstraint(name = "uq_redemption_order_promo", columnNames = {"order_id", "promotion_id"})
-})
+@Table(name = "promotion_redemptions")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -35,30 +33,30 @@ public class PromotionRedemption {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "promotion_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "promotion_id")
     private Promotion promotion;
 
-    @Column(name = "user_id", nullable = false)
+    @Column(name = "user_id")
     private Long userId;
 
-    @Column(name = "order_id", nullable = false)
+    @Column(name = "order_id")
     private Long orderId;
 
-    @Column(name = "idempotency_key", nullable = false, unique = true, length = 128)
+    @Column(name = "idempotency_key")
     private String idempotencyKey;
 
-    @Column(name = "discount_amount", nullable = false, precision = 12, scale = 2)
+    @Column(name = "discount_amount")
     private BigDecimal discountAmount;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false, length = 24)
+    @Column(name = "status")
     private RedemptionStatus status;
 
-    @Column(name = "redeemed_at", nullable = false, updatable = false)
+    @Column(name = "redeemed_at")
     private LocalDateTime redeemedAt;
 
-    @Column(name = "updated_at", nullable = false)
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
     @PrePersist

@@ -1,4 +1,4 @@
-CREATE TABLE promotion_redemption
+CREATE TABLE promotion_redemptions
 (
     id              BIGSERIAL PRIMARY KEY,
     promotion_id    BIGINT         NOT NULL REFERENCES promotions (id) ON DELETE RESTRICT,

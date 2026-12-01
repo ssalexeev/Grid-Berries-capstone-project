@@ -31,36 +31,36 @@ public class Promotion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "code", length = 64, unique = true)
+    @Column(name = "code")
     private String code;
 
-    @Column(name = "name", nullable = false, length = 150)
+    @Column(name = "name")
     private String name;
 
-    @Column(name = "description", columnDefinition = "TEXT")
+    @Column(name = "description")
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "discount_type", nullable = false, length = 32)
+    @Column(name = "discount_type")
     private DiscountType discountType;
 
-    @Column(name = "discount_value", nullable = false, precision = 12, scale = 2)
+    @Column(name = "discount_value")
     private BigDecimal discountValue;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "scope", nullable = false, length = 32)
+    @Column(name = "scope")
     private PromotionScope scope;
 
     @Column(name = "target_id")
     private Long targetId;
 
-    @Column(name = "min_order_amount", precision = 12, scale = 2)
+    @Column(name = "min_order_amount")
     private BigDecimal minOrderAmount;
 
-    @Column(name = "starts_at", nullable = false)
+    @Column(name = "starts_at")
     private LocalDateTime startsAt;
 
-    @Column(name = "ends_at", nullable = false)
+    @Column(name = "ends_at")
     private LocalDateTime endsAt;
 
     @Column(name = "max_total_redemptions")
@@ -70,16 +70,16 @@ public class Promotion {
     private Integer maxUsesPerUser;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false, length = 24)
+    @Column(name = "status")
     private PromotionStatus status;
 
-    @Column(name = "created_by_user_id", nullable = false)
+    @Column(name = "created_by_user_id")
     private Long createdByUserId;
 
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
 
-    @Column(name = "updated_at", nullable = false)
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
     @PrePersist

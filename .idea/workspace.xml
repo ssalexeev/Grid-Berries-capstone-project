@@ -4,12 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add layers">
-      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/GlobalExceptionHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/util/mapper/PromotionMapper.java" afterDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add global ex handler and promotion service">
+      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/util/mapper/PromotionRedemptionMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/GlobalExceptionHandler.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/PromotionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/PromotionController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/PromotionExceptionHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/domain/Promotion.java" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/domain/Promotion.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/domain/PromotionRedemption.java" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/domain/PromotionRedemption.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/repository/PromotionRedemptionRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/repository/PromotionRedemptionRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/repository/PromotionRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/repository/PromotionRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/changes/v1__create-promotion-table.sql" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/changes/v1__create-promotion-table.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/changes/v2__create-promotion-redemption-table.sql" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/changes/v2__create-promotion-redemption-table.sql" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,8 +50,8 @@
         <option value="package-info" />
         <option value="AnnotationType" />
         <option value="Exception" />
-        <option value="Interface" />
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
@@ -493,7 +497,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add seller profile controller" />
     <MESSAGE value="Add exception handling and fix db structure" />
     <MESSAGE value="Add refresh token table and format other tables syntax" />
     <MESSAGE value="ref products" />
@@ -518,7 +521,8 @@
     <MESSAGE value="add db tables and config" />
     <MESSAGE value="add domain entities" />
     <MESSAGE value="add layers" />
-    <option name="LAST_COMMIT_MESSAGE" value="add layers" />
+    <MESSAGE value="add global ex handler and promotion service" />
+    <option name="LAST_COMMIT_MESSAGE" value="add global ex handler and promotion service" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
