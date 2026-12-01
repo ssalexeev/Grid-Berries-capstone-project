@@ -74,15 +74,6 @@
 
 ---
 
-## Epic 5: AI-Powered Sales Analytics
-
-### US5.1 - Sales Metrics Aggregation
-* **User Story:** As a Seller, I want to view a dashboard displaying revenue, unit sales, conversion rates (views to purchases), and order cancellation rates over a selected date range.
-* **Key Functionality:** Aggregated analytics dashboard (revenue, units sold, conversion rate, cancellation rate).
-
-### US5.2 - AI Sales Insights & Recommendations
-* **User Story:** As a Seller, I want to request an AI-generated analysis of my store metrics, so that I can receive actionable recommendations on pricing adjustments, inventory restocks, and underperforming products.
-* **Key Functionality:** LLM-based store metric analysis (includes `US5.1`).
 
 ---
 

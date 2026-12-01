@@ -4,210 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="refactor modules">
-      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.env-template" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/checkstyle-idea.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/codeInsightSettings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/data_source_mapping.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.postman/resources.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserStories.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/openapi.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/checkstyle/checkstyle.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/pmd/ruleset.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/spotbugs/spotbugs-security-exclude.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/spotbugs/spotbugs-security-include.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mvnw" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mvnw.cmd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/.resources/definition.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Administration/Get-User-For-Moderation.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Administration/Moderate-Product.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Administration/Moderate-User.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Auth/Login.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Auth/Logout.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Auth/Refresh-Token.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Auth/Register.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Cart/Add-Cart-Item.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Cart/Clear-Cart.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Cart/Get-Cart.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Cart/Remove-Cart-Item.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Cart/Update-Cart-Item-Quantity.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Categories/Create-Category.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Categories/Delete-Category.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Categories/Get-Category.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Categories/Get-Child-Categories.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Categories/Get-Root-Categories.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Categories/Update-Category.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Orders/Get-My-Orders.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Orders/Get-Order.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Orders/Get-Seller-Orders.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Orders/Place-Order.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Orders/Update-Order-Status.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Products/Create-Product.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Products/Delete-Product.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Products/Get-Product.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Products/Get-Products.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Products/Moderate-Product-Status.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Products/Patch-Product.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Seller-Products/Get-My-Products.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Seller-Profile/Create-Seller-Profile.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Seller-Profile/Get-Seller-Profile.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Seller-Profile/Update-Seller-Profile.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Users/Get-My-Profile.request.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/environments/Grid-Berries-Development.environment.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/postman/globals/workspace.globals.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/spring-web-readme.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/GridBerriesApplication.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/config/security/JwtConfig.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/config/security/SecurityConfig.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/controller/AuthenticationController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/controller/CartController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/controller/CategoriesController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/controller/OrderController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/controller/admin/AdminController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/controller/exception/handler/AuthExceptionHandler.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/controller/exception/handler/GlobalExceptionHandler.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/controller/product/ProductsController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/controller/seller/SellerProductController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/controller/seller/SellerProfileController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/domain/Cart.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/domain/CartItem.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/domain/Category.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/domain/Order.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/domain/OrderItem.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/domain/Product.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/domain/SellerProfile.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/domain/User.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/domain/enums/OrderStatus.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/domain/enums/ProductStatus.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/domain/enums/Role.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/ProductWithSellerViewResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/request/AddCartItemRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/request/CategoryRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/request/PlaceOrderRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/request/RefreshTokenRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/request/SellerProfileCreateRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/request/UserAuthRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/request/UserModerationRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/request/UserRegistrationRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/request/product/ProductCreateRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/request/product/ProductModerateStatusRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/request/product/ProductUpdateRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/response/ApiErrorResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/response/CartResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/response/CategoryResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/response/OrderResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/response/ProductResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/response/SellerProfileResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/response/SliceResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/response/user/UserModerationResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/response/user/UserProfileResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/response/user/UserRegistrationResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/dto/response/user/UserTokenAuthenticationResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jdbc/CartItemRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jdbc/CartRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jdbc/CategoryRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jdbc/OrderItemRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jdbc/OrderRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jdbc/ProductRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jdbc/SellerProfileRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jdbc/UserRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jdbc/util/CrudRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jdbc/util/JdbcRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jdbc/util/JdbcUtil.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jpa/CartItemRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jpa/CartRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jpa/CategoryRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jpa/OrderItemRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jpa/OrderRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jpa/ProductRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jpa/RefreshTokenRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jpa/SellerProfileRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/repository/jpa/UserRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/security/AuthenticationService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/security/JpaUserDetailsService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/security/JwtService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/security/entity/RefreshToken.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/security/exception/SellerRoleAuthenticationException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/security/exception/UserAuthenticationException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/service/AdminModerationService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/service/CartService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/service/CategoryService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/service/OrderService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/service/ProductService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/service/RecommendationService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/service/SellerProfileService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/service/UserService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/service/search/ProductSearchCriteria.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/service/search/ProductSpecifications.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/exception/EntityConstraintViolationException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/exception/UserAlreadyExistsException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/mapper/CentralMapperConfig.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/mapper/SellerProfileMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/mapper/cart/CartMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/mapper/cart/ProductMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/mapper/category/CategoryMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/mapper/category/ParentCategoryMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/mapper/order/OrderMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/mapper/product/ProductMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/mapper/product/SellerProfileMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/mapper/user/PasswordMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/mapper/user/UserMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/validation/user/annotation/EmailNotOccupy.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/validation/user/annotation/PasswordMatch.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/validation/user/validator/PasswordMatchValidator.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/capstone/util/validation/user/validator/UserEmailNotOccupyValidator.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application-development.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application-local.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application-production.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/changelog/changes/v10__create-refresh-token-table.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/changelog/changes/v1__create-user-table.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/changelog/changes/v2__create-seller-profile-table.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/changelog/changes/v3__create-category-table.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/changelog/changes/v4__create-product-table.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/changelog/changes/v5__create-product-category-table.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/changelog/changes/v6__create-cart-table.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/changelog/changes/v7__create-cart-item-table.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/changelog/changes/v8__create-order-table.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/changelog/changes/v9__create-order-item-table.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/changelog/db.changelog-master.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jwt/app.key" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jwt/app.pub" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/IT/AbstractIntegrationTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/IT/controller/AuthenticationControllerWebIntegrationTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/IT/service/UserServiceIntegrationTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/controller/AdminControllerTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/controller/CartControllerTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/controller/CategoriesControllerTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/controller/OrderControllerTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/controller/ProductsControllerTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/controller/SellerProductControllerTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/controller/SellerProfileControllerTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/controller/UserControllerTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/exception/GlobalExceptionHandlerTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/service/CartServiceTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/service/CategoryServiceTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/service/OrderServiceTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/service/ProductServiceTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/service/RecommendationServiceTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/service/SellerProfileServiceTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/capstone/service/UserServiceTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/application.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/jwt/app.key" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/jwt/app.pub" beforeDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add redemption business logic">
+      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/PromotionRedemptionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/PromotionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/PromotionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/service/PromotionRedemptionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/service/PromotionRedemptionService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -252,7 +52,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="web-spring-crud-impl" />
+        <entry key="$PROJECT_DIR$" value="spring-microservices" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -398,9 +198,9 @@
     "Spring Boot.GridBerriesApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
-    "git-widget-placeholder": "spring-microservices",
+    "git-widget-placeholder": "spring-micro-prom-service",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries/catalog-service/src/main/java/org/capstone/catalog/util",
+    "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries/promotions-service/src/main/resources/db.changelog",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -432,28 +232,28 @@
       <recent name="org.capstone.dto.out." />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/promotions-service/src/main/resources/db.changelog/" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/util/" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/util" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/service" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/resources" />
-      <recent name="$PROJECT_DIR$/services/catalog-service" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/shop-service" />
       <recent name="$PROJECT_DIR$/" />
       <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/services/grid-berries" />
       <recent name="$PROJECT_DIR$/services/catalog-service/src/main/resources/db/changelog/" />
-      <recent name="$PROJECT_DIR$/src/main/resources/db/changelog/changes" />
     </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="org.capstone.repository.jdbc" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="org.capstone.promotionsservice.controller" />
       <recent name="org.capstone.security" />
       <recent name="org.capstone.controller.admin.user" />
       <recent name="org.capstone.config.security" />
       <recent name="org.capstone.service" />
-      <recent name="org.capstone.config.database.production" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -579,6 +379,14 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="PromotionsServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="promotions-service" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.promotionsservice.PromotionsServiceApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration default="true" type="docker-deploy" factoryName="docker-compose.yml" temporary="true">
       <deployment type="docker-compose.yml">
         <settings />
@@ -610,6 +418,7 @@
       <item itemvalue="JUnit.ProductServiceTest" />
       <item itemvalue="JUnit.controller in grid-berries" />
       <item itemvalue="JUnit.java in grid-berries" />
+      <item itemvalue="Spring Boot.PromotionsServiceApplication" />
       <item itemvalue="Spring Boot.CatalogServiceApplication" />
       <item itemvalue="Spring Boot.CatalogServiceApplication (1)" />
       <item itemvalue="Spring Boot.GridBerriesApplication" />
@@ -682,13 +491,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add: user controller and dtos" />
-    <MESSAGE value="add: seller and admin controller" />
-    <MESSAGE value="Add seller id to auth logic and additional help methods" />
-    <MESSAGE value="Refactor product mapper and repo" />
-    <MESSAGE value="Add sync method for categories in product service" />
-    <MESSAGE value="Add seller profile controller" />
-    <MESSAGE value="Add exception handling and fix db structure" />
     <MESSAGE value="Add refresh token table and format other tables syntax" />
     <MESSAGE value="ref products" />
     <MESSAGE value="ref admin user func" />
@@ -707,7 +509,14 @@
     <MESSAGE value="Add docker files and env-temp" />
     <MESSAGE value="Add migrations" />
     <MESSAGE value="refactor modules" />
-    <option name="LAST_COMMIT_MESSAGE" value="refactor modules" />
+    <MESSAGE value="pack all to shop-service" />
+    <MESSAGE value="init prom service" />
+    <MESSAGE value="add db tables and config" />
+    <MESSAGE value="add domain entities" />
+    <MESSAGE value="add layers" />
+    <MESSAGE value="add global ex handler and promotion service" />
+    <MESSAGE value="add redemption business logic" />
+    <option name="LAST_COMMIT_MESSAGE" value="add redemption business logic" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -720,7 +529,7 @@
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/test/java/org/capstone/service/CategoryServiceTest.java</url>
           <line>26</line>
-          <properties class="org.capstone.service.CategoryServiceTest" method="patchCategoryRejectsHierarchyCycles">
+          <properties class="org.capstone.service.CategoryServiceTest">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
           </properties>
