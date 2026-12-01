@@ -1,0 +1,36 @@
+services:
+  shop-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${SHOP_POSTGRES_USER:-myuser}
+      POSTGRES_PASSWORD: ${SHOP_POSTGRES_PASSWORD:-mypassword}
+      POSTGRES_DB: ${SHOP_POSTGRES_DB:-mydatabase}
+    ports:
+      - "${SHOP_DB_PORT:-5432}:5432"
+    volumes:
+      - shop_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  catalog-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${CATALOG_POSTGRES_USER:-catalog_user}
+      POSTGRES_PASSWORD: ${CATALOG_POSTGRES_PASSWORD:-catalog_pass}
+      POSTGRES_DB: ${CATALOG_POSTGRES_DB:-catalog_db}
+    ports:
+      - "${CATALOG_DB_PORT:-5433}:5432"
+    volumes:
+      - catalog_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  shop_db_data:
+  catalog_db_data:

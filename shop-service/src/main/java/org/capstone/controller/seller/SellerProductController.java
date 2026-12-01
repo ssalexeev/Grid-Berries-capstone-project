@@ -34,7 +34,7 @@ public class SellerProductController {
     private final AuthenticationService authenticationService;
 
     @GetMapping
-    public ResponseEntity<List<CatalogProductResponse>> getProducts(){
+    public ResponseEntity<List<CatalogProductResponse>> getProducts() {
         Long sellerId = authenticationService.getSellerIdFromAuthenticationContext();
         return ResponseEntity.ok(catalogClient.getProductsBySeller(sellerId));
     }
@@ -42,6 +42,7 @@ public class SellerProductController {
     @PostMapping
     public ResponseEntity<CatalogProductResponse> createProduct(
             @Valid @RequestBody CatalogProductRequest request) {
+
         Long sellerId = authenticationService.getSellerIdFromAuthenticationContext();
         CatalogProductResponse createdProduct = catalogClient.createProduct(sellerId, request);
 

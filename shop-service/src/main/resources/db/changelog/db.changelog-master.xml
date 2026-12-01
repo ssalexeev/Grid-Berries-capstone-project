@@ -15,4 +15,7 @@
         <sqlFile path="changes/v10__create-refresh-token-table.sql" relativeToChangelogFile="true"/>
         <sqlFile path="changes/v12__store_product_snapshots.sql" relativeToChangelogFile="true"/>
     </changeSet>
+    <changeSet id="13-shop-seed-data" author="serghei-alexeev">
+        <sqlFile path="changes/v13__seed-shop-data.sql" relativeToChangelogFile="true"/>
+    </changeSet>
 </databaseChangeLog>

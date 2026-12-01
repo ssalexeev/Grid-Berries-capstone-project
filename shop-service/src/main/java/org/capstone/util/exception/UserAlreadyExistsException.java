@@ -1,6 +1,8 @@
 package org.capstone.util.exception;
 
-public class UserAlreadyExistsException extends RuntimeException {
+import jakarta.persistence.PersistenceException;
+
+public class UserAlreadyExistsException extends PersistenceException {
     public UserAlreadyExistsException(String message) {
         super(message);
     }
