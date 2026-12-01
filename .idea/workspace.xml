@@ -5,9 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add redemption business logic">
-      <change afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/PromotionRedemptionController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/PromotionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/controller/PromotionController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/service/PromotionRedemptionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/src/main/java/org/capstone/promotionsservice/service/PromotionRedemptionService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/promotions-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/promotions-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -198,7 +197,7 @@
     "Spring Boot.GridBerriesApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
-    "git-widget-placeholder": "spring-micro-prom-service",
+    "git-widget-placeholder": "micro-openfeign",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries/promotions-service/src/main/resources/db.changelog",
     "node.js.detected.package.eslint": "true",
@@ -348,6 +347,11 @@
         <env name="DOCKER_HOST" value="unix://$USER_HOME$/.docker/run/docker.sock" />
       </envs>
       <dir value="$PROJECT_DIR$/src/test/java" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
