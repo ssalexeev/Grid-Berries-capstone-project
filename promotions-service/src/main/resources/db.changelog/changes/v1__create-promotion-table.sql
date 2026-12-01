@@ -1,4 +1,4 @@
-CREATE TABLE promotions
+CREATE TABLE promotion
 (
     id                    BIGSERIAL PRIMARY KEY,
     code                  VARCHAR(64) UNIQUE,                     -- NULL allowed for automatic promos
