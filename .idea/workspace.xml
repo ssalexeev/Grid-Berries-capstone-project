@@ -4,56 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="separate catalog-service">
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/resources/db/changelog/db.changelog-master.xml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/resources/db/changelog/db.changelog-master.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/.postman/resources.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/UserStories.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/.resources/definition.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/.resources/definition.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Administration/Get-User-For-Moderation.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Administration/Get-User-For-Moderation.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Administration/Moderate-Product.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Administration/Moderate-Product.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Administration/Moderate-User.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Administration/Moderate-User.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Auth/Login.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Auth/Login.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Auth/Logout.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Auth/Logout.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Auth/Refresh-Token.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Auth/Refresh-Token.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Auth/Register.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Auth/Register.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Cart/Add-Cart-Item.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Cart/Add-Cart-Item.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Cart/Clear-Cart.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Cart/Clear-Cart.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Cart/Get-Cart.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Cart/Get-Cart.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Cart/Remove-Cart-Item.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Cart/Remove-Cart-Item.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Cart/Update-Cart-Item-Quantity.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Cart/Update-Cart-Item-Quantity.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Categories/Create-Category.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Categories/Create-Category.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Categories/Delete-Category.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Categories/Delete-Category.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Categories/Get-Category.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Categories/Get-Category.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Categories/Get-Child-Categories.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Categories/Get-Child-Categories.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Categories/Get-Root-Categories.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Categories/Get-Root-Categories.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Categories/Update-Category.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Categories/Update-Category.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Orders/Get-My-Orders.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Orders/Get-My-Orders.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Orders/Get-Order.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Orders/Get-Order.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Orders/Get-Seller-Orders.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Orders/Get-Seller-Orders.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Orders/Place-Order.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Orders/Place-Order.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Orders/Update-Order-Status.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Orders/Update-Order-Status.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Products/Create-Product.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Products/Create-Product.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Products/Delete-Product.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Products/Delete-Product.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Products/Get-Product.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Products/Get-Product.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Products/Get-Products.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Products/Get-Products.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Products/Moderate-Product-Status.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Products/Moderate-Product-Status.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Products/Patch-Product.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Products/Patch-Product.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Seller-Products/Get-My-Products.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Seller-Products/Get-My-Products.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Seller-Profile/Create-Seller-Profile.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Seller-Profile/Create-Seller-Profile.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Seller-Profile/Get-Seller-Profile.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Seller-Profile/Get-Seller-Profile.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Seller-Profile/Update-Seller-Profile.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Seller-Profile/Update-Seller-Profile.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/collections/Grid-Berries-API/Users/Get-My-Profile.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/Grid-Berries-API/Users/Get-My-Profile.request.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/environments/Grid-Berries-Development.environment.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/environments/Grid-Berries-Development.environment.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/postman/globals/workspace.globals.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/globals/workspace.globals.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/controller/seller/SellerProductController.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/controller/seller/SellerProductController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/domain/CartItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/domain/CartItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/domain/OrderItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/domain/OrderItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/util/exception/UserAlreadyExistsException.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/util/exception/UserAlreadyExistsException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/resources/db/changelog/db.changelog-master.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/resources/db/changelog/db.changelog-master.xml" afterDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="ref postman and add seed data for each service">
+      <change beforePath="$PROJECT_DIR$/shop-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -104,7 +56,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="spring-microservices" />
+        <entry key="$PROJECT_DIR$" value="micro-openfeign" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -252,7 +204,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
     "deletionFromPopupRequiresConfirmation": "false",
-    "git-widget-placeholder": "micro-openfeign",
+    "git-widget-placeholder": "micro-eureka-discovery",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries/postman",
     "node.js.detected.package.eslint": "true",
@@ -432,6 +384,13 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="EurekaServerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="eureka-server" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.eurekaserver.EurekaServerApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="GridBerriesApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="grid-berries" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.GridBerriesApplication" />
@@ -465,6 +424,7 @@
       <item itemvalue="JUnit.ProductServiceTest" />
       <item itemvalue="JUnit.controller in grid-berries" />
       <item itemvalue="JUnit.java in grid-berries" />
+      <item itemvalue="Spring Boot.EurekaServerApplication" />
       <item itemvalue="Spring Boot.CatalogServiceApplication" />
       <item itemvalue="Spring Boot.GridBerriesApplication" />
     </list>
@@ -536,7 +496,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="ref admin user func" />
     <MESSAGE value="Add cart implement" />
     <MESSAGE value="add categories controller" />
     <MESSAGE value="Add orders crud" />
@@ -561,7 +520,8 @@
     <MESSAGE value="add redemption business logic" />
     <MESSAGE value="add feign deps" />
     <MESSAGE value="separate catalog-service" />
-    <option name="LAST_COMMIT_MESSAGE" value="separate catalog-service" />
+    <MESSAGE value="ref postman and add seed data for each service" />
+    <option name="LAST_COMMIT_MESSAGE" value="ref postman and add seed data for each service" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
