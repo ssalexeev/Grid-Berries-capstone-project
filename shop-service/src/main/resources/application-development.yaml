@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: shopping-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mydatabase
+    username: myuser
+    password: mypassword
+    driver-class-name: org.postgresql.Driver
+
+  liquibase:
+    enabled: true
+    change-log: db/changelog/db.changelog-master.xml
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 25
+    open-in-view: false
+
+
+clients:
+  catalog:
+    url: ${CATALOG_SERVICE_URL:http://localhost:8082}
+
+jwt:
+
+  private-key: classpath:${JWT_PRIVATE_KEY:jwt/app.key}
+  public-key: classpath:${JWT_PUBLIC_KEY:jwt/app.pub}
+  ttl: ${JWT_TTL:120m}
+  refresh-token:
+    expiration: 1440m
+logging:
+  level:
+    web:
+      - error
+      - debug
+
+server:
+  port: 0
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+    enabled: ${EUREKA_ENABLED:true}
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
