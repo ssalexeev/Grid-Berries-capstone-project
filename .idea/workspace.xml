@@ -4,8 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="ref postman and add seed data for each service">
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add eureka-server-module">
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/eureka-server/src/main/java/org/capstone/eurekaserver/EurekaServerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/eureka-server/src/main/java/org/capstone/eurekaserver/EurekaServerApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/eureka-server/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/eureka-server/src/main/resources/application.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/shop-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -200,6 +207,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Spring Boot.CatalogServiceApplication (1).executor": "Run",
     "Spring Boot.CatalogServiceApplication.executor": "Run",
+    "Spring Boot.EurekaServerApplication.executor": "Run",
     "Spring Boot.GridBerriesApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
@@ -277,6 +285,7 @@
           <value>
             <map>
               <entry key="CatalogServiceApplication" value="STOPPED" />
+              <entry key="EurekaServerApplication" value="STOPPED" />
               <entry key="GridBerriesApplication" value="STOPPED" />
             </map>
           </value>
@@ -284,7 +293,7 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.GridBerriesApplication">
+  <component name="RunManager" selected="Spring Boot.CatalogServiceApplication">
     <configuration name="GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="grid-berries" />
       <extension name="coverage">
@@ -369,7 +378,7 @@
       <option name="filePath" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="CatalogServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <configuration name="CatalogServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" singleton="false" nameIsGenerated="true">
       <module name="catalog-service" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.catalogservice.CatalogServiceApplication" />
       <method v="2">
@@ -460,7 +469,22 @@
     <option name="version" value="3" />
   </component>
   <component name="UnknownFeatures">
+    <option featureType="dependencySupport" implementationName="java:org.springframework.security:spring-security-core" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-core" />
+    <option featureType="dependencySupport" implementationName="java:jakarta.validation:jakarta.validation-api" />
+    <option featureType="dependencySupport" implementationName="java:io.projectreactor:reactor-core" />
     <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework.data:spring-data-commons" />
+    <option featureType="dependencySupport" implementationName="executable:kubectl" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework.cloud:spring-cloud-context" />
+    <option featureType="dependencySupport" implementationName="java:org.hibernate.validator:hibernate-validator" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-webmvc" />
+    <option featureType="dependencySupport" implementationName="java:org.projectlombok:lombok" />
+    <option featureType="dependencySupport" implementationName="java:junit:junit" />
+    <option featureType="dependencySupport" implementationName="executable:docker" />
+    <option featureType="dependencySupport" implementationName="java:jakarta.persistence:jakarta.persistence-api" />
+    <option featureType="dependencySupport" implementationName="java:jakarta.ws.rs:jakarta.ws.rs-api" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework.boot:spring-boot" />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
     <option name="OPEN_GENERIC_TABS">
@@ -496,7 +520,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add cart implement" />
     <MESSAGE value="add categories controller" />
     <MESSAGE value="Add orders crud" />
     <MESSAGE value="Add controllers tests" />
@@ -521,7 +544,8 @@
     <MESSAGE value="add feign deps" />
     <MESSAGE value="separate catalog-service" />
     <MESSAGE value="ref postman and add seed data for each service" />
-    <option name="LAST_COMMIT_MESSAGE" value="ref postman and add seed data for each service" />
+    <MESSAGE value="add eureka-server-module" />
+    <option name="LAST_COMMIT_MESSAGE" value="add eureka-server-module" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -530,6 +554,11 @@
           <url>file://$PROJECT_DIR$/src/test/java/org/capstone/exception/GlobalExceptionHandlerTest.java</url>
           <line>74</line>
           <option name="timeStamp" value="11" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalogservice/CatalogServiceApplication.java</url>
+          <line>6</line>
+          <option name="timeStamp" value="12" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/test/java/org/capstone/service/CategoryServiceTest.java</url>

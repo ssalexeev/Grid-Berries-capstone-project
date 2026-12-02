@@ -1,6 +1,6 @@
 spring:
   application:
-    name: GBerries
+    name: shopping-service
 
   datasource:
     url: jdbc:postgresql://localhost:5432/mydatabase
@@ -40,3 +40,15 @@ logging:
     web:
       - error
       - debug
+
+server:
+  port: 0
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+    enabled: ${EUREKA_ENABLED:true}
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
