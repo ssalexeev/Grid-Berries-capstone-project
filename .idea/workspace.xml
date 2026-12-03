@@ -4,14 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add eureka-server-module">
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add eureka-clinet-config to modules">
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/717a0beb-e80f-479e-a604-6a5e6b35199a.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/717a0beb-e80f-479e-a604-6a5e6b35199a.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/717a0beb-e80f-479e-a604-6a5e6b35199a/storage_v2/_src_/database/mydatabase.J7NGgg/schema/public.abK9xQ.meta" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/717a0beb-e80f-479e-a604-6a5e6b35199a/storage_v2/_src_/database/mydatabase.J7NGgg/schema/public.abK9xQ.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/eureka-server/src/main/java/org/capstone/eurekaserver/EurekaServerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/eureka-server/src/main/java/org/capstone/eurekaserver/EurekaServerApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/eureka-server/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/eureka-server/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalogservice/controller/CatalogProductOperationsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalogservice/controller/CatalogProductOperationsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/client/CatalogClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/client/CatalogClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/security/JwtConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/security/JwtConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/security/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/security/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/controller/seller/SellerProductController.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/controller/seller/SellerProductController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/security/JwtService.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/security/JwtService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -520,7 +522,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add categories controller" />
     <MESSAGE value="Add orders crud" />
     <MESSAGE value="Add controllers tests" />
     <MESSAGE value="Fix mappers and add little changes in other classes" />
@@ -545,7 +546,8 @@
     <MESSAGE value="separate catalog-service" />
     <MESSAGE value="ref postman and add seed data for each service" />
     <MESSAGE value="add eureka-server-module" />
-    <option name="LAST_COMMIT_MESSAGE" value="add eureka-server-module" />
+    <MESSAGE value="add eureka-clinet-config to modules" />
+    <option name="LAST_COMMIT_MESSAGE" value="add eureka-clinet-config to modules" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

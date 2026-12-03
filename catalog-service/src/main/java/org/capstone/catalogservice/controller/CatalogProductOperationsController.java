@@ -2,6 +2,7 @@ package org.capstone.catalogservice.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.capstone.catalogservice.domain.Product;
 import org.capstone.catalogservice.dto.request.product.ProductCreateRequest;
 import org.capstone.catalogservice.dto.request.product.ProductModerateStatusRequest;
@@ -25,6 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1")
@@ -92,6 +94,7 @@ public class CatalogProductOperationsController {
 
     @GetMapping("/seller/{sellerProfileId}")
     public List<ProductResponse> getProductsBySeller(@PathVariable Long sellerProfileId) {
+        log.info("Getting products by sellerProfileId {}", sellerProfileId);
         return productService.getProductsResponseBySeller(sellerProfileId);
     }
 

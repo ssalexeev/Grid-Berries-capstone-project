@@ -8,6 +8,7 @@ import client.CatalogProductModerationRequest;
 import client.CatalogProductPatchRequest;
 import client.CatalogProductRequest;
 import client.CatalogProductResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.capstone.security.AuthenticationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,6 +27,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/v1/seller")
 @RequiredArgsConstructor
@@ -35,6 +37,7 @@ public class SellerProductController {
 
     @GetMapping
     public ResponseEntity<List<CatalogProductResponse>> getProducts() {
+        log.info("getProducts");
         Long sellerId = authenticationService.getSellerIdFromAuthenticationContext();
         return ResponseEntity.ok(catalogClient.getProductsBySeller(sellerId));
     }

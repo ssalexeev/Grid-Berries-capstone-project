@@ -15,7 +15,6 @@ import java.util.List;
 
 @FeignClient(
         name = "catalog-service",
-        url = "${clients.catalog.url}",
         path = "/api/v1"
 )
 public interface CatalogClient {

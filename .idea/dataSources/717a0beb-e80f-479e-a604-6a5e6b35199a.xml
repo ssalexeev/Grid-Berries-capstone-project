@@ -3,15 +3,7 @@
   <database-model serializer="dbm" dbms="POSTGRES" family-id="POSTGRES" format-version="4.55">
     <root id="1">
       <DateStyle>mdy</DateStyle>
-      <Grants>1||-9223372036854775808|c|G
-1||10|c|G
-1||10|C|G
-1||10|T|G
-4||-9223372036854775808|c|G
-4||10|c|G
-4||10|C|G
-4||10|T|G</Grants>
-      <IntrospectionStateNumber>756</IntrospectionStateNumber>
+      <IntrospectionStateNumber>757</IntrospectionStateNumber>
       <ServerVersion>16.15</ServerVersion>
       <StartupTime>1796130962</StartupTime>
       <TimeZones>true ACDT
@@ -707,7 +699,7 @@ false posixrules
 13276||10|C|G
 13276||-9223372036854775808|U|G
 13276||10|U|G</Grants>
-      <IntrospectionStateNumber>756</IntrospectionStateNumber>
+      <IntrospectionStateNumber>757</IntrospectionStateNumber>
       <ObjectId>16384</ObjectId>
       <OwnerName>myuser</OwnerName>
     </database>
@@ -4132,11 +4124,11 @@ false posixrules
       <AutoIntrospectionLevel>3</AutoIntrospectionLevel>
       <Comment>standard public schema</Comment>
       <Current>1</Current>
-      <LastIntrospectionL1Xid>756</LastIntrospectionL1Xid>
-      <LastIntrospectionL2Xid>756</LastIntrospectionL2Xid>
-      <LastIntrospectionL3Xid>756</LastIntrospectionL3Xid>
+      <LastIntrospectionL1Xid>757</LastIntrospectionL1Xid>
+      <LastIntrospectionL2Xid>757</LastIntrospectionL2Xid>
+      <LastIntrospectionL3Xid>757</LastIntrospectionL3Xid>
       <LastIntrospectionLevel>3</LastIntrospectionLevel>
-      <LastIntrospectionLocalTimestamp>2026-12-01.13:34:18</LastIntrospectionLocalTimestamp>
+      <LastIntrospectionLocalTimestamp>2026-12-03.09:16:27</LastIntrospectionLocalTimestamp>
       <LastIntrospectionVersion>260210</LastIntrospectionVersion>
       <ObjectId>2200</ObjectId>
       <StateNumber>524</StateNumber>

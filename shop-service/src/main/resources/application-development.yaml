@@ -24,9 +24,12 @@ spring:
     open-in-view: false
 
 
-clients:
-  catalog:
-    url: ${CATALOG_SERVICE_URL:http://localhost:8082}
+  cloud:
+    openfeign:
+      client:
+        config:
+          catalog-service:
+            logger-level: full
 
 jwt:
 
@@ -40,9 +43,11 @@ logging:
     web:
       - error
       - debug
+    client.CatalogClient: DEBUG
+    org.springframework.cloud.loadbalancer: DEBUG
 
 server:
-  port: 0
+  port: 8001
 
 eureka:
   client:

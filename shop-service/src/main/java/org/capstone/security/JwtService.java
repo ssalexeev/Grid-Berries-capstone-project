@@ -35,7 +35,6 @@ public class JwtService {
     private Duration refreshTokenTtl;
 
     private final JwtEncoder jwtEncoder;
-    private final UserService userService;
     private final SellerProfileService sellerProfileService;
     private final RefreshTokenRepository refreshTokenRepository;
 
