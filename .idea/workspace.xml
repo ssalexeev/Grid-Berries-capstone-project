@@ -4,16 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add eureka-clinet-config to modules">
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/717a0beb-e80f-479e-a604-6a5e6b35199a.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/717a0beb-e80f-479e-a604-6a5e6b35199a.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/717a0beb-e80f-479e-a604-6a5e6b35199a/storage_v2/_src_/database/mydatabase.J7NGgg/schema/public.abK9xQ.meta" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/717a0beb-e80f-479e-a604-6a5e6b35199a/storage_v2/_src_/database/mydatabase.J7NGgg/schema/public.abK9xQ.meta" afterDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="ref config load balancer">
+      <change afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/loadbalancer/CatalogLoadBalancerConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/loadbalancer/PreferredTierLoadBalancer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalogservice/controller/CatalogProductOperationsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalogservice/controller/CatalogProductOperationsController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/client/CatalogClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/client/CatalogClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/security/JwtConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/security/JwtConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/security/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/security/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/controller/seller/SellerProductController.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/controller/seller/SellerProductController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/security/JwtService.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/security/JwtService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/src/test/java/org/capstone/catalogservice/TestcontainersConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/test/java/org/capstone/catalogservice/TestcontainersConfiguration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/GridBerriesApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/ShoppingServiceApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -65,7 +62,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="micro-openfeign" />
+        <entry key="$PROJECT_DIR$" value="micro-eureka-discovery" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -211,10 +208,11 @@
     "Spring Boot.CatalogServiceApplication.executor": "Run",
     "Spring Boot.EurekaServerApplication.executor": "Run",
     "Spring Boot.GridBerriesApplication.executor": "Run",
+    "Spring Boot.ShoppingServiceApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
     "deletionFromPopupRequiresConfirmation": "false",
-    "git-widget-placeholder": "micro-eureka-discovery",
+    "git-widget-placeholder": "micro-load-balancer",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries/postman",
     "node.js.detected.package.eslint": "true",
@@ -288,7 +286,7 @@
             <map>
               <entry key="CatalogServiceApplication" value="STOPPED" />
               <entry key="EurekaServerApplication" value="STOPPED" />
-              <entry key="GridBerriesApplication" value="STOPPED" />
+              <entry key="ShoppingServiceApplication" value="STOPPED" />
             </map>
           </value>
         </entry>
@@ -402,9 +400,9 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="GridBerriesApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <configuration name="ShoppingServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="grid-berries" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.GridBerriesApplication" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.ShoppingServiceApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -437,7 +435,7 @@
       <item itemvalue="JUnit.java in grid-berries" />
       <item itemvalue="Spring Boot.EurekaServerApplication" />
       <item itemvalue="Spring Boot.CatalogServiceApplication" />
-      <item itemvalue="Spring Boot.GridBerriesApplication" />
+      <item itemvalue="Spring Boot.ShoppingServiceApplication" />
     </list>
     <recent_temporary>
       <list>
@@ -522,7 +520,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add orders crud" />
     <MESSAGE value="Add controllers tests" />
     <MESSAGE value="Fix mappers and add little changes in other classes" />
     <MESSAGE value="add  a RFC 7807 implementation" />
@@ -547,7 +544,8 @@
     <MESSAGE value="ref postman and add seed data for each service" />
     <MESSAGE value="add eureka-server-module" />
     <MESSAGE value="add eureka-clinet-config to modules" />
-    <option name="LAST_COMMIT_MESSAGE" value="add eureka-clinet-config to modules" />
+    <MESSAGE value="ref config load balancer" />
+    <option name="LAST_COMMIT_MESSAGE" value="ref config load balancer" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

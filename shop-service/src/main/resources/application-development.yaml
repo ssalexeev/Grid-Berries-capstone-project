@@ -29,7 +29,7 @@ spring:
       client:
         config:
           catalog-service:
-            logger-level: full
+            loggerLevel: full
 
 jwt:
 
@@ -41,8 +41,8 @@ jwt:
 logging:
   level:
     web:
-      - error
-      - debug
+    - error
+    - debug
     client.CatalogClient: DEBUG
     org.springframework.cloud.loadbalancer: DEBUG
 
