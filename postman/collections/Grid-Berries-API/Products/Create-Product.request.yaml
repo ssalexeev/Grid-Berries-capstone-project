@@ -17,5 +17,5 @@ body:
       "price": 19.99,
       "stockQuantity": 100,
       "imageUrl": "https://example.com/image.jpg",
-      "categoryIds": [251]
+      "categoryIds": [1001]
     }
