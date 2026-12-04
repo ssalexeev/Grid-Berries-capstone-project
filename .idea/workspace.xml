@@ -4,12 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add random load balancer">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add and configure api gateway">
+      <change afterPath="$PROJECT_DIR$/api-gateway/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application-dev.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,6 +57,7 @@
         <option value="Exception" />
         <option value="Interface" />
         <option value="Class" />
+        <option value="Dockerfile" />
       </list>
     </option>
   </component>
@@ -104,6 +108,7 @@
     "Database Script.test_data.sql.executor": "Run",
     "Docker.catalog-service/Dockerfile (1).executor": "Run",
     "Docker.catalog-service/Dockerfile.executor": "Run",
+    "Docker.docker-compose.yaml.api-gateway: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.catalog_db: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.db: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.grid_berries_db: Compose Deployment.executor": "Run",
@@ -213,7 +218,7 @@
     "deletionFromPopupRequiresConfirmation": "false",
     "git-widget-placeholder": "micro-api-gateway",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries",
+    "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries/api-gateway/src/main/resources",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -245,11 +250,11 @@
       <recent name="org.capstone.dto.out." />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/api-gateway/src/main/resources" />
       <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/postman" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/resources/db/changelog/" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/util/" />
-      <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/util" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/postman" />
@@ -293,7 +298,7 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.CatalogServiceApplication">
+  <component name="RunManager" selected="Docker.docker-compose.yaml.api-gateway: Compose Deployment">
     <configuration name="GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="grid-berries" />
       <extension name="coverage">
@@ -354,19 +359,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="java in grid-berries" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="grid-berries" />
-      <option name="MAIN_CLASS_NAME" value="" />
-      <option name="METHOD_NAME" value="" />
-      <option name="TEST_OBJECT" value="directory" />
-      <envs>
-        <env name="DOCKER_HOST" value="unix://$USER_HOME$/.docker/run/docker.sock" />
-      </envs>
-      <dir value="$PROJECT_DIR$/src/test/java" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <method v="2">
         <option name="Make" enabled="true" />
@@ -382,13 +374,6 @@
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
       <module name="api-gateway" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.apigateway.ApiGatewayApplication" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="CatalogServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" singleton="false" nameIsGenerated="true">
-      <module name="catalog-service" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.catalogservice.CatalogServiceApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -435,24 +420,36 @@
       </deployment>
       <method v="2" />
     </configuration>
+    <configuration name="docker-compose.yaml.api-gateway: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="services">
+            <list>
+              <option value="api-gateway" />
+            </list>
+          </option>
+          <option name="sourceFilePath" value="docker-compose.yaml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
     <list>
+      <item itemvalue="Docker.docker-compose.yaml.api-gateway: Compose Deployment" />
       <item itemvalue="Docker.docker-compose.yaml: Compose Deployment" />
       <item itemvalue="JUnit.GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" />
       <item itemvalue="JUnit.ProductServiceTest" />
       <item itemvalue="JUnit.controller in grid-berries" />
-      <item itemvalue="JUnit.java in grid-berries" />
       <item itemvalue="Spring Boot.ApiGatewayApplication" />
       <item itemvalue="Spring Boot.EurekaServerApplication" />
-      <item itemvalue="Spring Boot.CatalogServiceApplication" />
       <item itemvalue="Spring Boot.ShoppingServiceApplication" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Docker.docker-compose.yaml.api-gateway: Compose Deployment" />
         <item itemvalue="Docker.docker-compose.yaml: Compose Deployment" />
         <item itemvalue="JUnit.controller in grid-berries" />
         <item itemvalue="JUnit.ProductServiceTest" />
         <item itemvalue="JUnit.GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" />
-        <item itemvalue="JUnit.java in grid-berries" />
       </list>
     </recent_temporary>
   </component>
@@ -529,7 +526,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Fix mappers and add little changes in other classes" />
     <MESSAGE value="add  a RFC 7807 implementation" />
     <MESSAGE value="add RFC 7807 implementation" />
     <MESSAGE value="add fixes in tests" />
@@ -554,7 +550,8 @@
     <MESSAGE value="add eureka-clinet-config to modules" />
     <MESSAGE value="ref config load balancer" />
     <MESSAGE value="add random load balancer" />
-    <option name="LAST_COMMIT_MESSAGE" value="add random load balancer" />
+    <MESSAGE value="add and configure api gateway" />
+    <option name="LAST_COMMIT_MESSAGE" value="add and configure api gateway" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

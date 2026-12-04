@@ -21,6 +21,9 @@ spring:
                 - Path=/catalog/**
               filters:
                 - StripPrefix=1 # Deletes top prefix when gateway sends request
+  profiles:
+    active:
+      - dev
 server:
   port: 8765
 

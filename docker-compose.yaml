@@ -31,6 +31,24 @@ services:
       timeout: 5s
       retries: 10
 
+  api-gateway:
+    build:
+      context: api-gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+      - "5001:5001" # Remote debugger port
+    volumes:
+      - maven_repo:/root/.m2
+    develop:
+      watch:
+        - action: sync
+          path: ./api-gateway/target/classes
+          target: /app/target/classes
+        - action: rebuild
+          path: ./api-gateway/pom.xml
+
 volumes:
   shop_db_data:
   catalog_db_data:
+  maven_repo:
