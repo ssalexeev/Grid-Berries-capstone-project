@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: api-gateway
+  devtools:
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          routes:
+            - id: shopping-service
+              uri: lb://shopping-service
+              predicates:
+                - Path=/shops/**
+            - id: catalog-service
+              uri: lb://catalog-service
+              predicates:
+                - Path=/catalog/**
+              filters:
+                - StripPrefix=1 # Deletes top prefix when gateway sends request
+server:
+  port: 8765
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+

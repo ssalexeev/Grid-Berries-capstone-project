@@ -1,18 +1,14 @@
 $kind: http-request
 name: Update Cart Item Quantity
 method: PATCH
-url: '{{base_url}}/api/v1/cart/items/{{itemId}}?quantity=3'
+url: "{{base_url}}/api/v1/cart/items/{{itemId}}?quantity=10"
 auth:
   type: bearer
   credentials:
-    - key: token
-      value: '{{access_token}}'
-pathVariables:
-  - key: itemId
-    value: '1'
-    description: 'Cart item ID'
+    token: "{{access_token}}"
 queryParams:
   - key: quantity
-    value: '3'
-    description: 'New quantity; must be at least 1'
+    value: "10"
+    disabled: false
+    description: New quantity; must be at least 1
 order: 3000

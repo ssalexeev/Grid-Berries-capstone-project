@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add and configure api gateway">
+      <change afterPath="$PROJECT_DIR$/api-gateway/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application-dev.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/pom.xml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DatabaseLocalColorSettings">
+    <colors>
+      <entry key="717a0beb-e80f-479e-a604-6a5e6b35199a" value="" />
+      <entry key="81860ee2-0cf5-444b-bf37-6a375b673ba9" value="" />
+    </colors>
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$/catalog-service">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="catalog-service" type="f1a62948:ProjectNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Enum" />
+        <option value="Docker Compose" />
+        <option value="package-info" />
+        <option value="AnnotationType" />
+        <option value="Exception" />
+        <option value="Interface" />
+        <option value="Class" />
+        <option value="Dockerfile" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="micro-load-balancer" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="HARD" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;ssalexeev&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ssalexeev/Grid-Berries.git&quot;,
+    &quot;accountId&quot;: &quot;66c62a18-8ba8-4cf6-92ee-30e6d338b50c&quot;
+  }
+}</component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="DEPENDENCY_CHECKER_PROBLEMS_TAB" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3KaZ1eW6G5lnPhLBWf8myVleuOc" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "Application.ConnectionPoolBenchmarking.executor": "Run",
+    "Database Script.test_data.sql.executor": "Run",
+    "Docker.catalog-service/Dockerfile (1).executor": "Run",
+    "Docker.catalog-service/Dockerfile.executor": "Run",
+    "Docker.docker-compose.yaml.api-gateway: Compose Deployment.executor": "Run",
+    "Docker.docker-compose.yaml.catalog_db: Compose Deployment.executor": "Run",
+    "Docker.docker-compose.yaml.db: Compose Deployment.executor": "Run",
+    "Docker.docker-compose.yaml.grid_berries_db: Compose Deployment.executor": "Run",
+    "Docker.docker-compose.yaml: Compose Deployment.executor": "Run",
+    "Docker.services/catalog-service/Dockerfile build.executor": "Run",
+    "Gradle.Load Gradle Dependencies.executor": "Run",
+    "JUnit.AdminControllerTest.executor": "Run",
+    "JUnit.AdminControllerTest.getUser_MapsAndReturnsUser.executor": "Run",
+    "JUnit.AdminControllerTest.patch_ReturnsModeratedProduct.executor": "Run",
+    "JUnit.AdminControllerTest.patch_ReturnsModeratedUser.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentSaveWithChildrenTest.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentSaveWithChildrenTest.saveCartWithCartItemUsing_JpaRepository.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentSaveWithoutChildernTest.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentSaveWithoutChildernTest.saveCartWithoutCartItemUsing_EntityManager_Merge.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentSaveWithoutChildernTest.saveCartWithoutCartItemUsing_EntityManager_Persist.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentWithIdTest.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentWithSomeIDTest.saveCartWithSomeIdAndInsertAnotherCartWithSameIdUsing_EntityManager_Persist.executor": "Run",
+    "JUnit.AlongWithJpaTest$ParentWithSomeIDTest.saveCartWithSomeIdAndInsertAnotherCartWithSameIdUsing_JpaRepository.executor": "Debug",
+    "JUnit.AlongWithJpaTest.executor": "Run",
+    "JUnit.AlongWithJpaTest.saveCartWithoutID.executor": "Run",
+    "JUnit.AlongWithJpaTest.saveCartWithoutIdUsing_JpaRepository.executor": "Run",
+    "JUnit.AuthenticationControllerTest.executor": "Run",
+    "JUnit.AuthenticationControllerWebIntegrationTest.executor": "Run",
+    "JUnit.CategoriesControllerTest.executor": "Run",
+    "JUnit.CategoriesControllerTest.getCategory_ReturnsMappedCategory.executor": "Run",
+    "JUnit.CategoriesControllerTest.getChildren_ReturnsMappedCategories.executor": "Run",
+    "JUnit.CategoriesControllerTest.getRootCategories_ReturnsMappedCategories.executor": "Run",
+    "JUnit.CategoryServiceTest.updateCategoryRejectsHierarchyCycles.executor": "Run",
+    "JUnit.FirstSequenceTest.executor": "Run",
+    "JUnit.GlobalExceptionHandlerTest.executor": "Run",
+    "JUnit.GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail.executor": "Run",
+    "JUnit.IT in grid-berries.executor": "Run",
+    "JUnit.JdbcUtilTest$ExecuteTests.execute_InsertUser.executor": "Run",
+    "JUnit.JdbcUtilTest$FindManyTests.findMany_Filtered.executor": "Run",
+    "JUnit.JdbcUtilTest$FindOneTests.findOne_MultipleResults_ThrowsException.executor": "Run",
+    "JUnit.JdbcUtilTest.executor": "Run",
+    "JUnit.OrderControllerTest.executor": "Run",
+    "JUnit.OrderControllerTest.getBuyerOrders_ReturnsOrders.executor": "Run",
+    "JUnit.OrderControllerTest.placeOrder_ReturnsCreatedOrder.executor": "Run",
+    "JUnit.OrderServiceIntegrationTest.executor": "Debug",
+    "JUnit.ProductServiceTest.executor": "Run",
+    "JUnit.ProductServiceTest.updateProductRejectsListingsOwnedByAnotherSeller.executor": "Run",
+    "JUnit.ProductsControllerTest.createProduct_ReturnsCreatedLocation.executor": "Run",
+    "JUnit.ProductsControllerTest.deleteProduct_ReturnsNoContent.executor": "Run",
+    "JUnit.ProductsControllerTest.executor": "Debug",
+    "JUnit.ProductsControllerTest.patchProduct_ReturnsPatchedProduct.executor": "Run",
+    "JUnit.ProductsControllerTest.updateProduct_ReturnsUpdatedProduct.executor": "Run",
+    "JUnit.SecondSequenceTest and 1 more.executor": "Run",
+    "JUnit.SellerProfileRepositoryTest.executor": "Run",
+    "JUnit.SellerProfileRepositoryTest.findAllReturnsCopyOfMapValues.executor": "Run",
+    "JUnit.SellerProfileRepositoryTest.findByIdReturnsOptionalIsEmpty_WhenIdIsNull.executor": "Run",
+    "JUnit.SellerProfileRepositoryTest.findByIdReturnsOptionalOfUser.executor": "Run",
+    "JUnit.SellerProfileRepositoryTest.save_CheckINewIdIsSet.executor": "Run",
+    "JUnit.SellerProfileRepositoryTest.save_ThrowExceptionIFSellerIsNull.executor": "Run",
+    "JUnit.SellerProfileServiceTest$CreateProfileTests.createProfile_WhenProfileAlreadyExistsForUser_ThrowsIllegalStateException.executor": "Run",
+    "JUnit.SellerProfileServiceTest$CreateProfileTests.createProfile_WhenValidInputs_SavesAndReturnsProfile.executor": "Run",
+    "JUnit.SellerProfileServiceTest$ReadProfileTests.getProfileByUserId_WhenFound_ReturnsProfile.executor": "Run",
+    "JUnit.SellerProfileServiceTest$ReadProfileTests.getProfileByUserId_WhenNotFound_ThrowsIllegalArgumentException.executor": "Run",
+    "JUnit.SellerProfileServiceTest.executor": "Run",
+    "JUnit.TransactionIsolationTest.readCommittedAllowsConcurrentOverselling.executor": "Run",
+    "JUnit.TransactionIsolationTest.serializablePreventsConcurrentOverselling.executor": "Run",
+    "JUnit.TransactionsWorkTest$ConsistencyTests.autoCommitLeavesPartialOrderWhenStockIsInsufficient.executor": "Run",
+    "JUnit.TransactionsWorkTest.executor": "Run",
+    "JUnit.UserControllerTest.executor": "Run",
+    "JUnit.UserRepositoryTest$FindByEmailTests.findByEmail_WhenUserExists_ReturnsUserIgnoringCaseAndSpaces.executor": "Run",
+    "JUnit.UserRepositoryTest.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.shouldAuthenticateUserWithCorrectCredentials.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.shouldDeactivateUser.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.shouldDeleteUser.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.shouldGetUserById.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.shouldRegisterBuyer.executor": "Run",
+    "JUnit.UserServiceIntegrationTest.shouldUpdateExistUserEmail.executor": "Run",
+    "JUnit.UserServiceTest$RegisterUserTests.registerUser_WhenEmailIsNullOrEmptyOrBlank_ThrowsIllegalArgumentException.executor": "Run",
+    "JUnit.UserServiceTest$RegisterUserTests.registerUser_WhenPasswordHashIsNullOrEmptyOrBlank_ThrowsIllegalArgumentException.executor": "Run",
+    "JUnit.UserServiceTest$RegisterUserTests.registerUser_WhenRoleIsNull_DefaultsToBuyerRole.executor": "Run",
+    "JUnit.UserServiceTest.executor": "Run",
+    "JUnit.UserServiceTestIntegrationTest$RegisterUserTests.shouldRegisterUserWithDefaultRole.executor": "Run",
+    "JUnit.UserServiceTestIntegrationTest.executor": "Run",
+    "JUnit.capstone in grid-berries.executor": "Run",
+    "JUnit.controller in grid-berries.executor": "Coverage",
+    "JUnit.java in grid-berries.executor": "Run",
+    "JUnit.org.capstone.repository in grid-berries.executor": "Coverage",
+    "JUnit.org.capstone.service in grid-berries.executor": "Debug",
+    "JUnit.service in grid-berries.executor": "Run",
+    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Notification.DisplayName-DoNotAsk-DatabaseConfigFileWatcher.found": "New/updated database configurations found",
+    "Notification.DoNotAsk-DatabaseConfigFileWatcher.found": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Spring Boot.ApiGatewayApplication.executor": "Run",
+    "Spring Boot.CatalogServiceApplication (1).executor": "Run",
+    "Spring Boot.CatalogServiceApplication.executor": "Run",
+    "Spring Boot.EurekaServerApplication.executor": "Run",
+    "Spring Boot.GridBerriesApplication.executor": "Run",
+    "Spring Boot.ShoppingServiceApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
+    "deletionFromPopupRequiresConfirmation": "false",
+    "git-widget-placeholder": "micro-api-gateway",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries/api-gateway/src/main/resources",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "run.configurations.included.in.services": "true",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "studio.ml.bot.history.legacyLocationsMigrated": "true"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "postgresql"
+    ],
+    "RunConfigurationTargetLRU": [
+      "023a764b-0fcd-4bb7-b85b-b5719a0ad38a"
+    ]
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="org.capstone.dto.request" />
+      <recent name="org.capstone.security" />
+      <recent name="org.capstone.dto.response" />
+      <recent name="org.capstone.dto.out." />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/api-gateway/src/main/resources" />
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/postman" />
+      <recent name="$PROJECT_DIR$/catalog-service/src/main/resources/db/changelog/" />
+      <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/util/" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/postman" />
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/shop-service" />
+      <recent name="$PROJECT_DIR$/" />
+      <recent name="$PROJECT_DIR$/services/grid-berries" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="org.capstone.repository.jdbc" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="org.capstone.catalogservice.controller" />
+      <recent name="org.capstone.security" />
+      <recent name="org.capstone.controller.admin.user" />
+      <recent name="org.capstone.config.security" />
+      <recent name="org.capstone.service" />
+    </key>
+  </component>
+  <component name="RunDashboard">
+    <option name="configurationTypes">
+      <set>
+        <option value="KtorApplicationConfigurationType" />
+        <option value="MicronautRunConfigurationType" />
+        <option value="QuarkusRunConfigurationType" />
+        <option value="SpringBootApplicationConfigurationType" />
+      </set>
+    </option>
+    <option name="configurationStatuses">
+      <map>
+        <entry key="SpringBootApplicationConfigurationType">
+          <value>
+            <map>
+              <entry key="ApiGatewayApplication" value="STOPPED" />
+              <entry key="CatalogServiceApplication" value="STOPPED" />
+              <entry key="EurekaServerApplication" value="STOPPED" />
+              <entry key="ShoppingServiceApplication" value="STOPPED" />
+            </map>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="RunManager" selected="Docker.docker-compose.yaml.api-gateway: Compose Deployment">
+    <configuration name="GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="grid-berries" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.capstone.exception.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.capstone.exception" />
+      <option name="MAIN_CLASS_NAME" value="org.capstone.exception.GlobalExceptionHandlerTest" />
+      <option name="METHOD_NAME" value="handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" />
+      <option name="TEST_OBJECT" value="method" />
+      <envs>
+        <env name="DOCKER_HOST" value="unix://$USER_HOME$/.docker/run/docker.sock" />
+      </envs>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ProductServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="grid-berries" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.capstone.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.capstone.service" />
+      <option name="MAIN_CLASS_NAME" value="org.capstone.service.ProductServiceTest" />
+      <option name="METHOD_NAME" value="" />
+      <option name="TEST_OBJECT" value="class" />
+      <envs>
+        <env name="DOCKER_HOST" value="unix://$USER_HOME$/.docker/run/docker.sock" />
+      </envs>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="JUnit" factoryName="JUnit">
+      <module name="grid-berries" />
+      <option name="MAIN_CLASS_NAME" value="" />
+      <option name="METHOD_NAME" value="" />
+      <option name="TEST_OBJECT" value="class" />
+      <envs>
+        <env name="DOCKER_HOST" value="unix://$USER_HOME$/.docker/run/docker.sock" />
+      </envs>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="controller in grid-berries" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="grid-berries" />
+      <option name="MAIN_CLASS_NAME" value="" />
+      <option name="METHOD_NAME" value="" />
+      <option name="TEST_OBJECT" value="directory" />
+      <dir value="$PROJECT_DIR$/src/test/java/org/capstone/controller" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="grid-berries" />
+      <shortenClasspath name="NONE" />
+      <option name="filePath" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="ApiGatewayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="api-gateway" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.apigateway.ApiGatewayApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="CatalogServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="catalog-service" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.catalogservice.CatalogServiceApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="EurekaServerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="eureka-server" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.eurekaserver.EurekaServerApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ShoppingServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="grid-berries" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.ShoppingServiceApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="docker-deploy" factoryName="docker-compose.yml" temporary="true">
+      <deployment type="docker-compose.yml">
+        <settings />
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="docker-deploy" factoryName="dockerfile" temporary="true">
+      <deployment type="dockerfile">
+        <settings />
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="docker-compose.yaml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="sourceFilePath" value="docker-compose.yaml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="docker-compose.yaml.api-gateway: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="services">
+            <list>
+              <option value="api-gateway" />
+            </list>
+          </option>
+          <option name="sourceFilePath" value="docker-compose.yaml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="Docker.docker-compose.yaml.api-gateway: Compose Deployment" />
+      <item itemvalue="Docker.docker-compose.yaml: Compose Deployment" />
+      <item itemvalue="JUnit.GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" />
+      <item itemvalue="JUnit.ProductServiceTest" />
+      <item itemvalue="JUnit.controller in grid-berries" />
+      <item itemvalue="Spring Boot.ApiGatewayApplication" />
+      <item itemvalue="Spring Boot.EurekaServerApplication" />
+      <item itemvalue="Spring Boot.ShoppingServiceApplication" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Docker.docker-compose.yaml.api-gateway: Compose Deployment" />
+        <item itemvalue="Docker.docker-compose.yaml: Compose Deployment" />
+        <item itemvalue="JUnit.controller in grid-berries" />
+        <item itemvalue="JUnit.ProductServiceTest" />
+        <item itemvalue="JUnit.GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10315.125" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10315.125" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="" />
+      <created>1791797426878</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1791797426878</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="dependencySupport" implementationName="java:org.springframework.security:spring-security-core" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-core" />
+    <option featureType="dependencySupport" implementationName="java:jakarta.validation:jakarta.validation-api" />
+    <option featureType="dependencySupport" implementationName="java:io.projectreactor:reactor-core" />
+    <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework.data:spring-data-commons" />
+    <option featureType="dependencySupport" implementationName="executable:kubectl" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework.cloud:spring-cloud-context" />
+    <option featureType="dependencySupport" implementationName="java:org.hibernate.validator:hibernate-validator" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-webmvc" />
+    <option featureType="dependencySupport" implementationName="java:org.projectlombok:lombok" />
+    <option featureType="dependencySupport" implementationName="java:junit:junit" />
+    <option featureType="dependencySupport" implementationName="executable:docker" />
+    <option featureType="dependencySupport" implementationName="java:jakarta.persistence:jakarta.persistence-api" />
+    <option featureType="dependencySupport" implementationName="java:jakarta.ws.rs:jakarta.ws.rs-api" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework.boot:spring-boot" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="OPEN_GENERIC_TABS">
+      <map>
+        <entry key="58b45140-2c0c-4cee-9343-fb98a8e72d62" value="TOOL_WINDOW" />
+      </map>
+    </option>
+    <option name="TAB_STATES">
+      <map>
+        <entry key="58b45140-2c0c-4cee-9343-fb98a8e72d62">
+          <value>
+            <State />
+          </value>
+        </entry>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="web-spring-crud-impl" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="add  a RFC 7807 implementation" />
+    <MESSAGE value="add RFC 7807 implementation" />
+    <MESSAGE value="add fixes in tests" />
+    <MESSAGE value="add readme with a task description" />
+    <MESSAGE value="Ref open api docs and add postman collections for endpoints" />
+    <MESSAGE value="Fix concurrency, exception throwing," />
+    <MESSAGE value="ref: separate catalog service" />
+    <MESSAGE value="Add docker files and env-temp" />
+    <MESSAGE value="Add migrations" />
+    <MESSAGE value="refactor modules" />
+    <MESSAGE value="pack all to shop-service" />
+    <MESSAGE value="init prom service" />
+    <MESSAGE value="add db tables and config" />
+    <MESSAGE value="add domain entities" />
+    <MESSAGE value="add layers" />
+    <MESSAGE value="add global ex handler and promotion service" />
+    <MESSAGE value="add redemption business logic" />
+    <MESSAGE value="add feign deps" />
+    <MESSAGE value="separate catalog-service" />
+    <MESSAGE value="ref postman and add seed data for each service" />
+    <MESSAGE value="add eureka-server-module" />
+    <MESSAGE value="add eureka-clinet-config to modules" />
+    <MESSAGE value="ref config load balancer" />
+    <MESSAGE value="add random load balancer" />
+    <MESSAGE value="add and configure api gateway" />
+    <option name="LAST_COMMIT_MESSAGE" value="add and configure api gateway" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/test/java/org/capstone/exception/GlobalExceptionHandlerTest.java</url>
+          <line>74</line>
+          <option name="timeStamp" value="11" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalogservice/CatalogServiceApplication.java</url>
+          <line>6</line>
+          <option name="timeStamp" value="12" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/src/test/java/org/capstone/service/CategoryServiceTest.java</url>
+          <line>26</line>
+          <properties class="org.capstone.service.CategoryServiceTest">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="9" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/grid_berries$org_capstone_repository_in_grid_berries.ic" NAME="org.capstone.repository in grid-berries Coverage Results" MODIFIED="1791876458001" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>org.capstone.repository.*</FILTER>
+    </SUITE>
+    <SUITE FILE_PATH="coverage/grid_berries$controller_in_grid_berries.ic" NAME="controller in grid-berries Coverage Results" MODIFIED="1795085114317" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/grid_berries$org_capstone_service_in_grid_berries.ic" NAME="org.capstone.service in grid-berries Coverage Results" MODIFIED="1791876924726" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>org.capstone.service.*</FILTER>
+    </SUITE>
+  </component>
+</project>
