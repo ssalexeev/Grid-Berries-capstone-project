@@ -4,14 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="ref config load balancer">
-      <change afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/loadbalancer/CatalogLoadBalancerConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/loadbalancer/PreferredTierLoadBalancer.java" afterDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add random load balancer">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog-service/src/test/java/org/capstone/catalogservice/TestcontainersConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/test/java/org/capstone/catalogservice/TestcontainersConfiguration.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/GridBerriesApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/ShoppingServiceApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,7 +60,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="micro-eureka-discovery" />
+        <entry key="$PROJECT_DIR$" value="micro-load-balancer" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -204,6 +202,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Spring Boot.ApiGatewayApplication.executor": "Run",
     "Spring Boot.CatalogServiceApplication (1).executor": "Run",
     "Spring Boot.CatalogServiceApplication.executor": "Run",
     "Spring Boot.EurekaServerApplication.executor": "Run",
@@ -212,9 +211,9 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
     "deletionFromPopupRequiresConfirmation": "false",
-    "git-widget-placeholder": "micro-load-balancer",
+    "git-widget-placeholder": "micro-api-gateway",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries/postman",
+    "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -246,11 +245,11 @@
       <recent name="org.capstone.dto.out." />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/postman" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/resources/db/changelog/" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/util/" />
       <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/util" />
-      <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/service" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/postman" />
@@ -284,6 +283,7 @@
         <entry key="SpringBootApplicationConfigurationType">
           <value>
             <map>
+              <entry key="ApiGatewayApplication" value="STOPPED" />
               <entry key="CatalogServiceApplication" value="STOPPED" />
               <entry key="EurekaServerApplication" value="STOPPED" />
               <entry key="ShoppingServiceApplication" value="STOPPED" />
@@ -378,6 +378,14 @@
       <option name="filePath" value="" />
       <method v="2" />
     </configuration>
+    <configuration name="ApiGatewayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="api-gateway" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.apigateway.ApiGatewayApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="CatalogServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" singleton="false" nameIsGenerated="true">
       <module name="catalog-service" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="org.capstone.catalogservice.CatalogServiceApplication" />
@@ -433,6 +441,7 @@
       <item itemvalue="JUnit.ProductServiceTest" />
       <item itemvalue="JUnit.controller in grid-berries" />
       <item itemvalue="JUnit.java in grid-berries" />
+      <item itemvalue="Spring Boot.ApiGatewayApplication" />
       <item itemvalue="Spring Boot.EurekaServerApplication" />
       <item itemvalue="Spring Boot.CatalogServiceApplication" />
       <item itemvalue="Spring Boot.ShoppingServiceApplication" />
@@ -520,7 +529,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add controllers tests" />
     <MESSAGE value="Fix mappers and add little changes in other classes" />
     <MESSAGE value="add  a RFC 7807 implementation" />
     <MESSAGE value="add RFC 7807 implementation" />
@@ -545,7 +553,8 @@
     <MESSAGE value="add eureka-server-module" />
     <MESSAGE value="add eureka-clinet-config to modules" />
     <MESSAGE value="ref config load balancer" />
-    <option name="LAST_COMMIT_MESSAGE" value="ref config load balancer" />
+    <MESSAGE value="add random load balancer" />
+    <option name="LAST_COMMIT_MESSAGE" value="add random load balancer" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
