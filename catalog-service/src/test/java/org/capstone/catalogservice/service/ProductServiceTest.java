@@ -46,7 +46,7 @@ class ProductServiceTest {
         Category category = Category.builder().id(2L).name("Fruit").build();
         Product product = validProduct();
         product.setCategories(Set.of(category));
-        when(categoryRepository.existsById(2L)).thenReturn(true);
+        //when(categoryRepository.existsById(2L)).thenReturn(true);
         when(productRepository.save(any(Product.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         Product created = productService.createProduct(1L, product);

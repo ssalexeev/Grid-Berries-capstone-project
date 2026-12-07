@@ -1,5 +1,6 @@
 package org.capstone.catalogservice.controller;
 
+import org.capstone.catalogservice.controller.product.ProductsController;
 import org.capstone.catalogservice.domain.Product;
 import org.capstone.catalogservice.dto.response.ProductResponse;
 import org.capstone.catalogservice.service.ProductService;

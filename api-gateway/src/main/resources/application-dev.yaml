@@ -1,7 +1,6 @@
 spring:
   application:
     name: api-gateway
-  devtools:
 
   cloud:
     gateway:
@@ -9,19 +8,12 @@ spring:
         webflux:
           discovery:
             locator:
-              enabled: true
+              enabled: false
               lower-case-service-id: true
-          routes:
-            - id: shopping-service
-              uri: lb://shopping-service
-              predicates:
-                - Path=/shops/**
-            - id: catalog-service
-              uri: lb://catalog-service
-              predicates:
-                - Path=/catalog/**
-              filters:
-                - StripPrefix=1 # Deletes top prefix when gateway sends request
+          httpclient:
+            connect-timeout: 1000
+            response-timeout: 2s
+
 server:
   port: 8765
 
@@ -29,4 +21,38 @@ eureka:
   client:
     serviceUrl:
       defaultZone: http://localhost:8761/eureka/
+resilience4j:
+  circuitbreaker:
+    instances:
+      shopsCircuitBreaker:
+        sliding-window-type: count_based
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state:
+          seconds: 10
+        permitted-number-of-calls-in-half-open-state: 3
+        registerHealthIndicator: true
+      catalogsCircuitBreaker:
+        sliding-window-type: count_based
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state:
+          seconds: 10
+        permitted-number-of-calls-in-half-open-state: 3
+        registerHealthIndicator: true
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,circuitbreakers,circuitbreakerevents,gateway
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      access: read_only
+  health:
+    circuitbreakers:
+      enabled: true
