@@ -1,5 +1,6 @@
 package client;
 
+import client.fallback.CatalogClientFallbackFactory;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,11 +12,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.http.ResponseEntity;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @FeignClient(
         name = "catalog-service",
-        path = "/api/v1"
+        path = "/api/v1",
+        fallbackFactory = CatalogClientFallbackFactory.class
 )
 public interface CatalogClient {
     @GetMapping("/products/{productId}")
@@ -61,4 +64,5 @@ public interface CatalogClient {
 
     @PatchMapping("/products/sellers/{sellerProfileId}/suspend")
     void suspendSellerProducts(@PathVariable Long sellerProfileId);
+
 }

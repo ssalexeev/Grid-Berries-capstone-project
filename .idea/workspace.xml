@@ -4,9 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add circuitbreaker config and actuator config">
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add retry to gateway config">
+      <change afterPath="$PROJECT_DIR$/shop-service/src/main/java/client/fallback/CatalogClientFallbackFactory.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/src/main/java/org/capstone/apigateway/config/RouteConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/src/main/java/org/capstone/apigateway/config/RouteConfiguration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/client/CatalogClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/client/CatalogClient.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -521,7 +523,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add RFC 7807 implementation" />
     <MESSAGE value="add fixes in tests" />
     <MESSAGE value="add readme with a task description" />
     <MESSAGE value="Ref open api docs and add postman collections for endpoints" />
@@ -546,7 +547,8 @@
     <MESSAGE value="add random load balancer" />
     <MESSAGE value="add and configure api gateway" />
     <MESSAGE value="add circuitbreaker config and actuator config" />
-    <option name="LAST_COMMIT_MESSAGE" value="add circuitbreaker config and actuator config" />
+    <MESSAGE value="add retry to gateway config" />
+    <option name="LAST_COMMIT_MESSAGE" value="add retry to gateway config" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
