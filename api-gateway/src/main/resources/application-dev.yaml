@@ -56,3 +56,32 @@ management:
   health:
     circuitbreakers:
       enabled: true
+
+# Logging levels
+logging:
+  level:
+    root: info
+    org.hibernate.sql: warn
+  # Directory outside the application root, in the shared elk-resource folder
+  file:
+    path: elk-resource/logs
+    # Dynamically name log files per service & container/instance ID
+    # Example output: loyalty-program-loyalty-inst-1.log
+    name: elk-resource/logs/${spring.application.name}-${HOSTNAME:localhost}.log
+
+  # Log Rotation & Retention Settings (Rolling File Appender)
+  logback:
+    rollingpolicy:
+      # Max size per single log file before rotating
+      max-file-size: 10MB
+      # Maximum total capacity across all archived log files
+      total-size-cap: 1GB
+      # Keep archived logs for 30 days
+      max-history: 30
+
+  # Saves log line in JSON format and helps search logs by different log parts(ex. @timestamp)
+  structured:
+    format:
+      file: logstash
+
+

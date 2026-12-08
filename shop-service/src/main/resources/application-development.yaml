@@ -1,3 +1,6 @@
+server:
+  port: 8001
+
 spring:
   application:
     name: shopping-service
@@ -38,16 +41,6 @@ jwt:
   ttl: ${JWT_TTL:120m}
   refresh-token:
     expiration: 1440m
-logging:
-  level:
-    web:
-    - error
-    - debug
-    client.CatalogClient: DEBUG
-    org.springframework.cloud.loadbalancer: DEBUG
-
-server:
-  port: 8001
 
 eureka:
   client:
@@ -57,3 +50,30 @@ eureka:
   instance:
     prefer-ip-address: true
     instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+# Logging levels
+logging:
+  level:
+    root: info
+    org.hibernate.sql: warn
+  # Shared log directory when launched from the repository root
+  file:
+    path: elk-resource/logs
+    # Dynamically name log files per service & container/instance ID
+    # Example output: loyalty-program-loyalty-inst-1.log
+    name: elk-resource/logs/${spring.application.name}-${HOSTNAME:localhost}.log
+
+  # Log Rotation & Retention Settings (Rolling File Appender)
+  logback:
+    rollingpolicy:
+      # Max size per single log file before rotating
+      max-file-size: 10MB
+      # Maximum total capacity across all archived log files
+      total-size-cap: 1GB
+      # Keep archived logs for 30 days
+      max-history: 30
+
+  # Saves log line in JSON format and helps search logs by different log parts(ex. @timestamp)
+  structured:
+    format:
+      file: logstash

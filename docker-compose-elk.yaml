@@ -1,0 +1,56 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    container_name: gridB-elasticsearch
+    networks:
+      - elk-net
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.17.0
+    container_name: gridB-logstash
+    networks:
+      - elk-net
+    environment:
+      - "LS_JAVA_OPTS=-Xms256m -Xmx512m"
+    volumes:
+      - ./elk-resource/logstash-pipeline:/usr/share/logstash/pipeline:ro
+      - ./elk-resource/logs:/usr/share/logstash/ingest-logs:ro
+      - logstash-data:/usr/share/logstash/data
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.17.0
+    container_name: gridB-kibana
+    networks:
+      - elk-net
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+networks:
+  elk-net:
+    driver: bridge
+
+volumes:
+  es-data:
+  logstash-data:
+  

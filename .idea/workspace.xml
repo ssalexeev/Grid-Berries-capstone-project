@@ -4,11 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add retry to gateway config">
-      <change afterPath="$PROJECT_DIR$/shop-service/src/main/java/client/fallback/CatalogClientFallbackFactory.java" afterDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add circuit-breaker factory for CatalogClient in shopping service">
+      <change afterPath="$PROJECT_DIR$/docker-compose-elk.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/elk-resource/logstash-pipeline/logstash.conf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/src/main/resources/application-dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application-dev.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/shop-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/client/CatalogClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/client/CatalogClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/controller/AuthenticationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/controller/AuthenticationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -47,20 +51,20 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Enum" />
-        <option value="Docker Compose" />
         <option value="package-info" />
         <option value="AnnotationType" />
         <option value="Exception" />
         <option value="Interface" />
         <option value="Dockerfile" />
         <option value="Class" />
+        <option value="Docker Compose" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="micro-load-balancer" />
+        <entry key="$PROJECT_DIR$" value="micro-ressilence" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -104,11 +108,13 @@
     "Database Script.test_data.sql.executor": "Run",
     "Docker.catalog-service/Dockerfile (1).executor": "Run",
     "Docker.catalog-service/Dockerfile.executor": "Run",
+    "Docker.docker-compose-elk.yaml: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.api-gateway: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.catalog_db: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.db: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.grid_berries_db: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml: Compose Deployment.executor": "Run",
+    "Docker.elk-local/docker-compose.yaml: Compose Deployment.executor": "Run",
     "Docker.services/catalog-service/Dockerfile build.executor": "Run",
     "Gradle.Load Gradle Dependencies.executor": "Run",
     "JUnit.AdminControllerTest.executor": "Run",
@@ -212,7 +218,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
     "deletionFromPopupRequiresConfirmation": "false",
-    "git-widget-placeholder": "micro-ressilence",
+    "git-widget-placeholder": "micro-logs-ELK",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries/api-gateway/src/main/resources",
     "node.js.detected.package.eslint": "true",
@@ -294,7 +300,7 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="Docker.docker-compose.yaml.api-gateway: Compose Deployment">
+  <component name="RunManager" selected="Docker.docker-compose-elk.yaml: Compose Deployment">
     <configuration name="GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="grid-berries" />
       <extension name="coverage">
@@ -408,30 +414,25 @@
       </deployment>
       <method v="2" />
     </configuration>
-    <configuration name="docker-compose.yaml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+    <configuration name="docker-compose-elk.yaml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
       <deployment type="docker-compose.yml">
         <settings>
-          <option name="sourceFilePath" value="docker-compose.yaml" />
+          <option name="sourceFilePath" value="docker-compose-elk.yaml" />
         </settings>
       </deployment>
       <method v="2" />
     </configuration>
-    <configuration name="docker-compose.yaml.api-gateway: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+    <configuration name="elk-local/docker-compose.yaml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
       <deployment type="docker-compose.yml">
         <settings>
-          <option name="services">
-            <list>
-              <option value="api-gateway" />
-            </list>
-          </option>
-          <option name="sourceFilePath" value="docker-compose.yaml" />
+          <option name="sourceFilePath" value="elk-local/docker-compose.yaml" />
         </settings>
       </deployment>
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="Docker.docker-compose.yaml.api-gateway: Compose Deployment" />
-      <item itemvalue="Docker.docker-compose.yaml: Compose Deployment" />
+      <item itemvalue="Docker.docker-compose-elk.yaml: Compose Deployment" />
+      <item itemvalue="Docker.elk-local/docker-compose.yaml: Compose Deployment" />
       <item itemvalue="JUnit.GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" />
       <item itemvalue="JUnit.ProductServiceTest" />
       <item itemvalue="JUnit.controller in grid-berries" />
@@ -442,8 +443,8 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Docker.docker-compose.yaml.api-gateway: Compose Deployment" />
-        <item itemvalue="Docker.docker-compose.yaml: Compose Deployment" />
+        <item itemvalue="Docker.docker-compose-elk.yaml: Compose Deployment" />
+        <item itemvalue="Docker.elk-local/docker-compose.yaml: Compose Deployment" />
         <item itemvalue="JUnit.controller in grid-berries" />
         <item itemvalue="JUnit.ProductServiceTest" />
         <item itemvalue="JUnit.GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" />
@@ -523,7 +524,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add fixes in tests" />
     <MESSAGE value="add readme with a task description" />
     <MESSAGE value="Ref open api docs and add postman collections for endpoints" />
     <MESSAGE value="Fix concurrency, exception throwing," />
@@ -548,7 +548,8 @@
     <MESSAGE value="add and configure api gateway" />
     <MESSAGE value="add circuitbreaker config and actuator config" />
     <MESSAGE value="add retry to gateway config" />
-    <option name="LAST_COMMIT_MESSAGE" value="add retry to gateway config" />
+    <MESSAGE value="add circuit-breaker factory for CatalogClient in shopping service" />
+    <option name="LAST_COMMIT_MESSAGE" value="add circuit-breaker factory for CatalogClient in shopping service" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
