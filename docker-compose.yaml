@@ -1,13 +1,54 @@
 services:
-  db:
+  shop-db:
     image: postgres:16
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${SHOP_POSTGRES_USER:-myuser}
+      POSTGRES_PASSWORD: ${SHOP_POSTGRES_PASSWORD:-mypassword}
+      POSTGRES_DB: ${SHOP_POSTGRES_DB:-mydatabase}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "${SHOP_DB_PORT:-5432}:5432"
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - shop_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  catalog-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${CATALOG_POSTGRES_USER:-catalog_user}
+      POSTGRES_PASSWORD: ${CATALOG_POSTGRES_PASSWORD:-catalog_pass}
+      POSTGRES_DB: ${CATALOG_POSTGRES_DB:-catalog_db}
+    ports:
+      - "${CATALOG_DB_PORT:-5433}:5432"
+    volumes:
+      - catalog_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api-gateway:
+    build:
+      context: api-gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+      - "5001:5001" # Remote debugger port
+    volumes:
+      - maven_repo:/root/.m2
+    develop:
+      watch:
+        - action: sync
+          path: ./api-gateway/target/classes
+          target: /app/target/classes
+        - action: rebuild
+          path: ./api-gateway/pom.xml
+
 volumes:
-  db_data:
+  shop_db_data:
+  catalog_db_data:
+  maven_repo:
