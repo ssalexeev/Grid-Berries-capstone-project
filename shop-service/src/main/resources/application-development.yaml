@@ -1,0 +1,94 @@
+server:
+  port: 8001
+
+spring:
+  application:
+    name: shopping-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mydatabase
+    username: myuser
+    password: mypassword
+    driver-class-name: org.postgresql.Driver
+
+  liquibase:
+    enabled: true
+    change-log: db/changelog/db.changelog-master.xml
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 25
+    open-in-view: false
+
+
+  cloud:
+    openfeign:
+      client:
+        config:
+          catalog-service:
+            loggerLevel: full
+
+jwt:
+
+  private-key: classpath:${JWT_PRIVATE_KEY:jwt/app.key}
+  public-key: classpath:${JWT_PUBLIC_KEY:jwt/app.pub}
+  ttl: ${JWT_TTL:120m}
+  refresh-token:
+    expiration: 1440m
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+    enabled: ${EUREKA_ENABLED:true}
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+# Logging levels
+logging:
+  level:
+    root: info
+    org.hibernate.sql: warn
+  # Shared log directory when launched from the repository root
+  file:
+    path: elk-resource/logs
+    # Dynamically name log files per service & container/instance ID
+    # Example output: loyalty-program-loyalty-inst-1.log
+    name: elk-resource/logs/${spring.application.name}-${HOSTNAME:localhost}.log
+
+  # Log Rotation & Retention Settings (Rolling File Appender)
+  logback:
+    rollingpolicy:
+      # Max size per single log file before rotating
+      max-file-size: 10MB
+      # Maximum total capacity across all archived log files
+      total-size-cap: 1GB
+      # Keep archived logs for 30 days
+      max-history: 30
+
+  # Saves log line in JSON format and helps search logs by different log parts(ex. @timestamp)
+  structured:
+    format:
+      file: logstash
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    prometheus:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
