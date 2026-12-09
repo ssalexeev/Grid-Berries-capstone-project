@@ -1,0 +1,33 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: [ 'localhost:9090' ]
+
+  - job_name: 'eureka-server'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['host.docker.internal:8761'] # [ 'eureka-server:8761' ]
+        labels:
+          application: 'eureka-server'
+
+  - job_name: 'eureka-microservices'
+    metrics_path: '/actuator/prometheus'
+    eureka_sd_configs:
+      - server: http://host.docker.internal:8761/eureka #http://eureka-server:8761/eureka
+        refresh_interval: 15s
+    relabel_configs:
+      # Force Prometheus to use host.docker.internal instead of 172.18.50.118
+      - source_labels: [ __address__ ]
+        regex: '[^:]+:(.*)'
+        target_label: __address__
+        replacement: 'host.docker.internal:$1'
+
+      - source_labels: [ __meta_eureka_app_name ]
+        target_label: service
+
+      - source_labels: [ __meta_eureka_app_instance_id ]
+        target_label: instance_id

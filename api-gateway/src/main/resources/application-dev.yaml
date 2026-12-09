@@ -1,3 +1,6 @@
+server:
+  port: 8765
+
 spring:
   application:
     name: api-gateway
@@ -13,14 +16,16 @@ spring:
           httpclient:
             connect-timeout: 1000
             response-timeout: 2s
-
-server:
-  port: 8765
+          metrics:
+            enabled: true
 
 eureka:
+  instance:
+    prefer-ip-address: true
   client:
     serviceUrl:
       defaultZone: http://localhost:8761/eureka/
+
 resilience4j:
   circuitbreaker:
     instances:
@@ -47,7 +52,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,metrics,circuitbreakers,circuitbreakerevents,gateway
+        include: health,metrics,circuitbreakers,circuitbreakerevents,gateway,prometheus
   endpoint:
     health:
       show-details: always

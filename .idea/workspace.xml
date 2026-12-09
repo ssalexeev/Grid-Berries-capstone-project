@@ -4,9 +4,26 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add elk config">
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add log config to catalog service and example of wrote log files">
+      <change afterPath="$PROJECT_DIR$/docker-compose-promet-grafana.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/monitoring/grafana/dashboard-format.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/monitoring/grafana/provisioning/datasources/datasource.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/monitoring/prometheus/prometheus.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/src/main/resources/application-dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application-dev.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/catalog-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalogservice/CatalogServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalogservice/CatalogServiceApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/src/test/java/org/capstone/catalogservice/controller/CategoriesControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/test/java/org/capstone/catalogservice/controller/CategoriesControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/src/test/java/org/capstone/catalogservice/controller/ProductsControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/test/java/org/capstone/catalogservice/controller/ProductsControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/elk-resource/logs/api-gateway-localhost.log" beforeDir="false" afterPath="$PROJECT_DIR$/elk-resource/logs/api-gateway-localhost.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/elk-resource/logs/shopping-service-localhost.log" beforeDir="false" afterPath="$PROJECT_DIR$/elk-resource/logs/shopping-service-localhost.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/eureka-server/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/eureka-server/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/eureka-server/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/eureka-server/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/security/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/security/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -58,7 +75,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="micro-ressilence" />
+        <entry key="$PROJECT_DIR$" value="micro-logs-ELK" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -103,6 +120,8 @@
     "Docker.catalog-service/Dockerfile (1).executor": "Run",
     "Docker.catalog-service/Dockerfile.executor": "Run",
     "Docker.docker-compose-elk.yaml: Compose Deployment.executor": "Run",
+    "Docker.docker-compose-promet-grafana.yaml.prometheus: Compose Deployment.executor": "Run",
+    "Docker.docker-compose-promet-grafana.yaml: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.api-gateway: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.catalog_db: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.db: Compose Deployment.executor": "Run",
@@ -212,7 +231,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
     "deletionFromPopupRequiresConfirmation": "false",
-    "git-widget-placeholder": "micro-logs-ELK",
+    "git-widget-placeholder": "micro-metrics-prometeus",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries/api-gateway/src/main/resources",
     "node.js.detected.package.eslint": "true",
@@ -253,11 +272,11 @@
       <recent name="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalog/util/" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/monitoring/prometeus" />
+      <recent name="$PROJECT_DIR$/monitoring/grafana" />
       <recent name="$PROJECT_DIR$/postman" />
       <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/shop-service" />
-      <recent name="$PROJECT_DIR$/" />
-      <recent name="$PROJECT_DIR$/services/grid-berries" />
     </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="org.capstone.repository.jdbc" />
@@ -294,45 +313,7 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="Docker.docker-compose-elk.yaml: Compose Deployment">
-    <configuration name="GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="grid-berries" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="org.capstone.exception.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="org.capstone.exception" />
-      <option name="MAIN_CLASS_NAME" value="org.capstone.exception.GlobalExceptionHandlerTest" />
-      <option name="METHOD_NAME" value="handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" />
-      <option name="TEST_OBJECT" value="method" />
-      <envs>
-        <env name="DOCKER_HOST" value="unix://$USER_HOME$/.docker/run/docker.sock" />
-      </envs>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="ProductServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="grid-berries" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="org.capstone.service.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="org.capstone.service" />
-      <option name="MAIN_CLASS_NAME" value="org.capstone.service.ProductServiceTest" />
-      <option name="METHOD_NAME" value="" />
-      <option name="TEST_OBJECT" value="class" />
-      <envs>
-        <env name="DOCKER_HOST" value="unix://$USER_HOME$/.docker/run/docker.sock" />
-      </envs>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="RunManager" selected="Docker.docker-compose-promet-grafana.yaml.prometheus: Compose Deployment">
     <configuration default="true" type="JUnit" factoryName="JUnit">
       <module name="grid-berries" />
       <option name="MAIN_CLASS_NAME" value="" />
@@ -416,6 +397,27 @@
       </deployment>
       <method v="2" />
     </configuration>
+    <configuration name="docker-compose-promet-grafana.yaml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="sourceFilePath" value="docker-compose-promet-grafana.yaml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="docker-compose-promet-grafana.yaml.prometheus: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="services">
+            <list>
+              <option value="prometheus" />
+            </list>
+          </option>
+          <option name="sourceFilePath" value="docker-compose-promet-grafana.yaml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
     <configuration name="elk-local/docker-compose.yaml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
       <deployment type="docker-compose.yml">
         <settings>
@@ -426,9 +428,9 @@
     </configuration>
     <list>
       <item itemvalue="Docker.docker-compose-elk.yaml: Compose Deployment" />
+      <item itemvalue="Docker.docker-compose-promet-grafana.yaml.prometheus: Compose Deployment" />
+      <item itemvalue="Docker.docker-compose-promet-grafana.yaml: Compose Deployment" />
       <item itemvalue="Docker.elk-local/docker-compose.yaml: Compose Deployment" />
-      <item itemvalue="JUnit.GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" />
-      <item itemvalue="JUnit.ProductServiceTest" />
       <item itemvalue="JUnit.controller in grid-berries" />
       <item itemvalue="Spring Boot.CatalogServiceApplication" />
       <item itemvalue="Spring Boot.ApiGatewayApplication" />
@@ -437,11 +439,11 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Docker.docker-compose-promet-grafana.yaml.prometheus: Compose Deployment" />
+        <item itemvalue="Docker.docker-compose-promet-grafana.yaml: Compose Deployment" />
         <item itemvalue="Docker.docker-compose-elk.yaml: Compose Deployment" />
         <item itemvalue="Docker.elk-local/docker-compose.yaml: Compose Deployment" />
         <item itemvalue="JUnit.controller in grid-berries" />
-        <item itemvalue="JUnit.ProductServiceTest" />
-        <item itemvalue="JUnit.GlobalExceptionHandlerTest.handleMethodArgumentNotValid_ReturnsRfc7807ProblemDetail" />
       </list>
     </recent_temporary>
   </component>
@@ -518,7 +520,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Ref open api docs and add postman collections for endpoints" />
     <MESSAGE value="Fix concurrency, exception throwing," />
     <MESSAGE value="ref: separate catalog service" />
     <MESSAGE value="Add docker files and env-temp" />
@@ -543,7 +544,8 @@
     <MESSAGE value="add retry to gateway config" />
     <MESSAGE value="add circuit-breaker factory for CatalogClient in shopping service" />
     <MESSAGE value="add elk config" />
-    <option name="LAST_COMMIT_MESSAGE" value="add elk config" />
+    <MESSAGE value="add log config to catalog service and example of wrote log files" />
+    <option name="LAST_COMMIT_MESSAGE" value="add log config to catalog service and example of wrote log files" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -555,7 +557,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalogservice/CatalogServiceApplication.java</url>
-          <line>6</line>
+          <line>8</line>
           <option name="timeStamp" value="12" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">

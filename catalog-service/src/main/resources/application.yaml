@@ -24,7 +24,7 @@ spring:
 
 
 server:
-  port: 0
+  port: 8002
 
 eureka:
   client:
@@ -61,3 +61,18 @@ logging:
   structured:
     format:
       file: logstash
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    prometheus:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true

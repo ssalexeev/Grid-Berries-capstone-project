@@ -12,15 +12,19 @@ eureka:
     fetch-registry: false
 
 management:
-  health:
-    readinessstate:
-      enabled: true
-    livenessstate:
-      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
   endpoint:
-    health:
-      probes:
-        enabled: true
+    prometheus:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
 
 
 
