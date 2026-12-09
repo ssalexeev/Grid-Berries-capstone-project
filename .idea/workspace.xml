@@ -4,15 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add circuit-breaker factory for CatalogClient in shopping service">
-      <change afterPath="$PROJECT_DIR$/docker-compose-elk.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/elk-resource/logstash-pipeline/logstash.conf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/src/main/resources/application-dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application-dev.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/controller/AuthenticationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/controller/AuthenticationController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" afterDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add elk config">
+      <change beforePath="$PROJECT_DIR$/catalog-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -524,7 +518,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add readme with a task description" />
     <MESSAGE value="Ref open api docs and add postman collections for endpoints" />
     <MESSAGE value="Fix concurrency, exception throwing," />
     <MESSAGE value="ref: separate catalog service" />
@@ -549,7 +542,8 @@
     <MESSAGE value="add circuitbreaker config and actuator config" />
     <MESSAGE value="add retry to gateway config" />
     <MESSAGE value="add circuit-breaker factory for CatalogClient in shopping service" />
-    <option name="LAST_COMMIT_MESSAGE" value="add circuit-breaker factory for CatalogClient in shopping service" />
+    <MESSAGE value="add elk config" />
+    <option name="LAST_COMMIT_MESSAGE" value="add elk config" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
