@@ -4,25 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add log config to catalog service and example of wrote log files">
-      <change afterPath="$PROJECT_DIR$/docker-compose-promet-grafana.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/monitoring/grafana/dashboard-format.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/monitoring/grafana/provisioning/datasources/datasource.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/monitoring/prometheus/prometheus.yaml" afterDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add prometheus and grafana integration for monitoring services">
+      <change afterPath="$PROJECT_DIR$/docker-compose-zipkin.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/src/main/resources/application-dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application-dev.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalogservice/CatalogServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/java/org/capstone/catalogservice/CatalogServiceApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog-service/src/test/java/org/capstone/catalogservice/controller/CategoriesControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/test/java/org/capstone/catalogservice/controller/CategoriesControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog-service/src/test/java/org/capstone/catalogservice/controller/ProductsControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/test/java/org/capstone/catalogservice/controller/ProductsControllerTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/elk-resource/logs/api-gateway-localhost.log" beforeDir="false" afterPath="$PROJECT_DIR$/elk-resource/logs/api-gateway-localhost.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/elk-resource/logs/shopping-service-localhost.log" beforeDir="false" afterPath="$PROJECT_DIR$/elk-resource/logs/shopping-service-localhost.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/eureka-server/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/eureka-server/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/eureka-server/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/eureka-server/src/main/resources/application.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/shop-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/security/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/java/org/capstone/config/security/SecurityConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -75,7 +62,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="micro-logs-ELK" />
+        <entry key="$PROJECT_DIR$" value="micro-metrics-prometeus" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -231,7 +218,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
     "deletionFromPopupRequiresConfirmation": "false",
-    "git-widget-placeholder": "micro-metrics-prometeus",
+    "git-widget-placeholder": "micro-zipkin-traces",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/salexeev/IdeaProjects/grid-berries/api-gateway/src/main/resources",
     "node.js.detected.package.eslint": "true",
@@ -520,7 +507,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Fix concurrency, exception throwing," />
     <MESSAGE value="ref: separate catalog service" />
     <MESSAGE value="Add docker files and env-temp" />
     <MESSAGE value="Add migrations" />
@@ -545,7 +531,8 @@
     <MESSAGE value="add circuit-breaker factory for CatalogClient in shopping service" />
     <MESSAGE value="add elk config" />
     <MESSAGE value="add log config to catalog service and example of wrote log files" />
-    <option name="LAST_COMMIT_MESSAGE" value="add log config to catalog service and example of wrote log files" />
+    <MESSAGE value="add prometheus and grafana integration for monitoring services" />
+    <option name="LAST_COMMIT_MESSAGE" value="add prometheus and grafana integration for monitoring services" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
