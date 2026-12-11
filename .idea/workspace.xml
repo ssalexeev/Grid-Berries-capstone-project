@@ -4,12 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add prometheus and grafana integration for monitoring services">
-      <change afterPath="$PROJECT_DIR$/docker-compose-zipkin.yaml" afterDir="false" />
+    <list default="true" id="a05471a6-04a9-430d-9aa2-9e9069e600dc" name="Changes" comment="add zipkin config to shop service and for catalog-client(open feign)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/src/main/resources/application-dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/src/main/resources/application-dev.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose-zipkin.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose-zipkin.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/elk-resource/logs/api-gateway-localhost.log" beforeDir="false" afterPath="$PROJECT_DIR$/elk-resource/logs/api-gateway-localhost.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/elk-resource/logs/shopping-service-localhost.log" beforeDir="false" afterPath="$PROJECT_DIR$/elk-resource/logs/shopping-service-localhost.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shop-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/shop-service/src/main/resources/application-development.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -109,6 +112,7 @@
     "Docker.docker-compose-elk.yaml: Compose Deployment.executor": "Run",
     "Docker.docker-compose-promet-grafana.yaml.prometheus: Compose Deployment.executor": "Run",
     "Docker.docker-compose-promet-grafana.yaml: Compose Deployment.executor": "Run",
+    "Docker.docker-compose-zipkin.yaml: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.api-gateway: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.catalog_db: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yaml.db: Compose Deployment.executor": "Run",
@@ -300,7 +304,7 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="Docker.docker-compose-promet-grafana.yaml.prometheus: Compose Deployment">
+  <component name="RunManager" selected="Docker.docker-compose-zipkin.yaml: Compose Deployment">
     <configuration default="true" type="JUnit" factoryName="JUnit">
       <module name="grid-berries" />
       <option name="MAIN_CLASS_NAME" value="" />
@@ -309,16 +313,6 @@
       <envs>
         <env name="DOCKER_HOST" value="unix://$USER_HOME$/.docker/run/docker.sock" />
       </envs>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="controller in grid-berries" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="grid-berries" />
-      <option name="MAIN_CLASS_NAME" value="" />
-      <option name="METHOD_NAME" value="" />
-      <option name="TEST_OBJECT" value="directory" />
-      <dir value="$PROJECT_DIR$/src/test/java/org/capstone/controller" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -405,6 +399,14 @@
       </deployment>
       <method v="2" />
     </configuration>
+    <configuration name="docker-compose-zipkin.yaml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="sourceFilePath" value="docker-compose-zipkin.yaml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
     <configuration name="elk-local/docker-compose.yaml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
       <deployment type="docker-compose.yml">
         <settings>
@@ -417,8 +419,8 @@
       <item itemvalue="Docker.docker-compose-elk.yaml: Compose Deployment" />
       <item itemvalue="Docker.docker-compose-promet-grafana.yaml.prometheus: Compose Deployment" />
       <item itemvalue="Docker.docker-compose-promet-grafana.yaml: Compose Deployment" />
+      <item itemvalue="Docker.docker-compose-zipkin.yaml: Compose Deployment" />
       <item itemvalue="Docker.elk-local/docker-compose.yaml: Compose Deployment" />
-      <item itemvalue="JUnit.controller in grid-berries" />
       <item itemvalue="Spring Boot.CatalogServiceApplication" />
       <item itemvalue="Spring Boot.ApiGatewayApplication" />
       <item itemvalue="Spring Boot.EurekaServerApplication" />
@@ -426,11 +428,11 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Docker.docker-compose-zipkin.yaml: Compose Deployment" />
         <item itemvalue="Docker.docker-compose-promet-grafana.yaml.prometheus: Compose Deployment" />
         <item itemvalue="Docker.docker-compose-promet-grafana.yaml: Compose Deployment" />
         <item itemvalue="Docker.docker-compose-elk.yaml: Compose Deployment" />
         <item itemvalue="Docker.elk-local/docker-compose.yaml: Compose Deployment" />
-        <item itemvalue="JUnit.controller in grid-berries" />
       </list>
     </recent_temporary>
   </component>
@@ -507,7 +509,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="ref: separate catalog service" />
     <MESSAGE value="Add docker files and env-temp" />
     <MESSAGE value="Add migrations" />
     <MESSAGE value="refactor modules" />
@@ -532,7 +533,8 @@
     <MESSAGE value="add elk config" />
     <MESSAGE value="add log config to catalog service and example of wrote log files" />
     <MESSAGE value="add prometheus and grafana integration for monitoring services" />
-    <option name="LAST_COMMIT_MESSAGE" value="add prometheus and grafana integration for monitoring services" />
+    <MESSAGE value="add zipkin config to shop service and for catalog-client(open feign)" />
+    <option name="LAST_COMMIT_MESSAGE" value="add zipkin config to shop service and for catalog-client(open feign)" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

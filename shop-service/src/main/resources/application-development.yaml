@@ -56,7 +56,8 @@ eureka:
 # Logging levels
 logging:
   pattern:
-    level: %5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]
+    level: "%5p"
+    correlation: ${spring.application.name:},%X{traceId:-},%X{spanId:-}
   level:
     root: info
     org.hibernate.sql: warn
