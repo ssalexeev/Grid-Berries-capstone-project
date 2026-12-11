@@ -1,0 +1,55 @@
+package org.capstone.controller.admin;
+
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import client.CatalogClient;
+import client.CatalogProductPatchRequest;
+import client.CatalogProductResponse;
+import org.capstone.domain.User;
+import org.capstone.dto.request.UserModerationRequest;
+import org.capstone.dto.response.user.UserModerationResponse;
+import org.capstone.security.AuthenticationService;
+import org.capstone.service.UserService;
+import org.capstone.util.mapper.user.UserMapper;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api/v1/admin")
+public class AdminController {
+    private final UserService userService;
+    private final UserMapper userMapper;
+    private final CatalogClient catalogClient;
+
+    @GetMapping
+    public ResponseEntity<UserModerationResponse> getUserByEmailForModeration(@RequestParam String userEmail) {
+        User user = userService.getUserByEmail(userEmail);
+
+        return ResponseEntity.ok(userMapper.toModerateResponse(user));
+    }
+
+    @PatchMapping("/{userId}")
+    public ResponseEntity<UserModerationResponse> moderateUser(@PathVariable Long userId, @Valid @RequestBody UserModerationRequest request) {
+        User user = userMapper.toEntity(request);
+
+        User patchedUser = userService.patchUser(userId, user);
+
+        return ResponseEntity.ok(userMapper.toModerateResponse(patchedUser));
+    }
+
+    @PatchMapping("/product/{productId}")
+    public ResponseEntity<CatalogProductResponse> moderateProduct(
+            @PathVariable Long productId,
+            @Valid @RequestBody CatalogProductPatchRequest request) {
+        return ResponseEntity.ok(catalogClient.patchProduct(productId, request));
+    }
+}

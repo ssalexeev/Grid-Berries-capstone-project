@@ -1,0 +1,95 @@
+server:
+  port: 8765
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+              lower-case-service-id: true
+          httpclient:
+            connect-timeout: 1000
+            response-timeout: 2s
+          metrics:
+            enabled: true
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      shopsCircuitBreaker:
+        sliding-window-type: count_based
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state:
+          seconds: 10
+        permitted-number-of-calls-in-half-open-state: 3
+        registerHealthIndicator: true
+      catalogsCircuitBreaker:
+        sliding-window-type: count_based
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state:
+          seconds: 10
+        permitted-number-of-calls-in-half-open-state: 3
+        registerHealthIndicator: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,circuitbreakers,circuitbreakerevents,gateway,prometheus
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      access: read_only
+  health:
+    circuitbreakers:
+      enabled: true
+
+  # Logging levels
+logging:
+  pattern:
+    level: "%5p"
+    correlation: ${spring.application.name:},%X{traceId:-},%X{spanId:-}
+  level:
+    root: info
+    org.hibernate.sql: warn
+  # Directory outside the application root, in the shared elk-resource folder
+  file:
+    path: elk-resource/logs
+    # Dynamically name log files per service & container/instance ID
+    # Example output: loyalty-program-loyalty-inst-1.log
+    name: elk-resource/logs/${spring.application.name}-${HOSTNAME:localhost}.log
+
+  # Log Rotation & Retention Settings (Rolling File Appender)
+  logback:
+    rollingpolicy:
+      # Max size per single log file before rotating
+      max-file-size: 10MB
+      # Maximum total capacity across all archived log files
+      total-size-cap: 1GB
+      # Keep archived logs for 30 days
+      max-history: 30
+
+  # Saves log line in JSON format and helps search logs by different log parts(ex. @timestamp)
+  structured:
+    format:
+      file: logstash
+
+
